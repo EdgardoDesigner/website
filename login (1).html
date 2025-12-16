@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Makanan Jawa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset CSS */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Body Styling */
+    body {
+      background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      position: relative;
+      box-shadow: none;
+    }
+
+    /* Decorative Circles */
+    .decorative-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .circle-1 {
+      width: 300px;
+      height: 300px;
+      background: #fff;
+      top: -100px;
+      left: -100px;
+    }
+
+    .circle-2 {
+      width: 200px;
+      height: 200px;
+      background: #fff;
+      bottom: -50px;
+      left: 20%;
+    }
+
+    /* Left Panel */
+    .left-panel {
+      width: 50%;
+      background: linear-gradient(135deg, #6B4423 0%, #8B6F47 100%);
+      padding: 60px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Login Content */
+    .login-content {
+      width: 100%;
+      max-width: 360px;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Title */
+    .title {
+      font-size: 1.6em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff; /* diperbaiki agar terlihat */
+      text-align: left;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -0.5px;
+    }
+
+    .title::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #F5E6D3, transparent);
+      border-radius: 2px;
+    }
+
+    /* Description */
+    .desc {
+      font-size: 0.82em;
+      color: #fff; /* diperbaiki agar terlihat */
+      margin-bottom: 24px;
+      text-align: left;
+      line-height: 1.6;
+      max-width: 290px;
+    }
+
+    /* Login Form */
+    .login-form {
+      margin-top: 5px;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    /* Input Icon */
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 0.95em;
+      pointer-events: none;
+    }
+
+    /* Input Field */
+    .input-field {
+      width: 100%;
+      padding: 11px 12px 11px 36px;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.85em;
+      transition: all 0.3s ease;
+      color: #333;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .input-field::placeholder {
+      color: #aaa;
+      font-size: 0.95em;
+    }
+
+    .input-field:focus {
+      border-color: #1a1a1a;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Forgot Password Link */
+    .forgot {
+      font-size: 0.75em;
+      color: #fff; /* diperbaiki agar terlihat */
+      text-decoration: none;
+      display: block;
+      margin-top: 8px;
+      margin-bottom: 15px;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    .forgot:hover {
+      color: #FFD700; /* highlight saat hover */
+      text-decoration: underline;
+    }
+
+    /* Login Button */
+    .btn-login {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: none;
+      margin-top: 5px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-login::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn-login:hover::before {
+      left: 100%;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    /* Social Login Section */
+    .social-box {
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    .or {
+      color: #fff; /* diperbaiki agar terlihat */
+      margin-bottom: 14px;
+      font-size: 0.75em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .or::before,
+    .or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #ccc, transparent);
+    }
+
+    /* Social Icons */
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      background-color: #fff;
+      border: 2px solid #e0e0e0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      border-color: #ccc;
+    }
+
+    /* Sign Up Link */
+    .signup {
+      margin-top: 18px;
+      text-align: center;
+      color: #fff; /* diperbaiki agar terlihat */
+      font-size: 0.8em;
+    }
+
+    .signup a {
+      color: #FFD700; /* link lebih terlihat */
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid #FFD700;
+      padding-bottom: 2px;
+      transition: 0.3s;
+    }
+
+    .signup a:hover {
+      color: #fff;
+      border-bottom-color: transparent;
+    }
+
+    /* Copyright */
+    .copyright {
+      margin-top: 12px;
+      font-size: 0.7em;
+      color: #fff; /* diperbaiki agar terlihat */
+      text-align: center;
+    }
+
+    /* Right Panel */
+    .right-panel {
+      width: 50%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .right-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(253, 216, 53, 0.3) 0%, transparent 50%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .right-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Icon Styles */
+    .icon-mail::before {
+      content: '✉️';
+    }
+
+    .icon-lock::before {
+      content: '🔒';
+    }
+
+    /* Responsive Design */
+    @media(max-width: 900px) {
+      .container {
+        flex-direction: column-reverse;
+        height: auto;
+      }
+
+      .left-panel,
+      .right-panel {
+        width: 100%;
+        height: auto;
+      }
+
+      .right-panel {
+        height: 40vh;
+      }
+
+      .left-panel {
+        padding: 40px 30px;
+      }
+
+      .circle-1,
+      .circle-2 {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+
+    <div class="left-panel">
+      <div class="login-content">
+        <h1 class="title">Selamat datang 👋</h1>
+        <p class="desc">Isi nama pengguna dan kata sandi anda untuk masuk</p>
+
+        <!-- FORM TERHUBUNG PHP DATABASE -->
+        <form class="login-form" method="POST" action="login.php">
+          <div class="form-group">
+            <span class="input-icon icon-mail"></span>
+            <input type="text" name="email" placeholder="Email" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <span class="input-icon icon-lock"></span>
+            <input type="password" name="password" placeholder="Password" class="input-field" required />
+          </div>
+          <a href="#" class="forgot">Lupa kata sandi?</a>
+          <button type="submit" class="btn-login">Masuk</button>
+        </form>
+
+        <div class="social-box">
+          <p class="or">Atau masuk dengan akun lain</p>
+          <div class="social-icons">
+            <a href="https://accounts.google.com/" target="_blank" class="social-icon google" title="Login dengan Google">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" class="social-icon facebook" title="Login dengan Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" class="social-icon instagram" title="Login dengan Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="url(#instagram-gradient)">
+                <defs>
+                  <linearGradient id="instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#FD5949;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#D6249F;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#285AEB;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="signup">Belum punya akun? <a href="register.html">Daftar</a></p>
+        <p class="copyright">Hak cipta anda dilindungi © 2025</p>
+      </div>
+    </div>
+
+    <div class="right-panel">
+     <img src="lumpia.png" alt="Makanan Jawa" />
+    </div>
+  </div>
+</body>
+</html>

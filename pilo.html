@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Statistik & JavaScript</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #007bff;
+            font-size: 2.2em;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #333;
+            border-left: 5px solid #007bff;
+            padding-left: 10px;
+            margin-top: 35px;
+        }
+        code {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #e8e8e8;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        pre code {
+            background: none;
+            color: #f8f8f2;
+            padding: 0;
+            font-size: 1em;
+        }
+        .section-box {
+            background: #e6f0ff;
+            border: 1px solid #cce0ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .soal-container {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px dashed #007bff;
+            border-radius: 10px;
+            background-color: #f0f7ff;
+        }
+        .soal-container button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .soal-container button:hover {
+            background-color: #1e7e34;
+        }
+        .hasil-soal {
+            margin-top: 15px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Belajar JavaScript Fungsional: Kalkulator Statistik 📊</h1>
+
+        <p>Halaman ini menjelaskan mengapa kode Kalkulator Statistik Anda efisien dan bagaimana setiap bagiannya berfungsi, termasuk soal interaktif.</p>
+
+        <h2>1. Penjelasan Kode Inti (Data Processing)</h2>
+        <div class="section-box">
+            <p>Bagian ini mengubah teks input kotor menjadi *Array* angka yang bersih. Kode ini adalah contoh sempurna **Chaining** (rantai metode) dalam JavaScript Fungsional.</p>
+            <pre><code>
+const angkaValid = stringInput.split(',')
+                             .map(s => s.trim())
+                             .filter(Boolean)
+                             .map(Number)
+                             .filter(n => !isNaN(n));
+            </code></pre>
+
+            <ul>
+                <li><code>.split(',')</code>: Memisahkan string menjadi *array* string. (Contoh: "10, 20" menjadi ["10", " 20"]).</li>
+                <li><code>.map(s => s.trim())</code>: Menghapus spasi di tepi setiap string.</li>
+                <li><code>.filter(Boolean)</code>: Menghapus elemen kosong yang tersisa (jika ada input seperti "10,,20").</li>
+                <li><code>.map(Number)</code>: Mengubah string menjadi tipe data **Number**.</li>
+                <li><code>.filter(n => !isNaN(n))</code>: **Validasi Penting**. Menyaring hanya angka yang valid (membuang `NaN` jika ada huruf dimasukkan).</li>
+            </ul>
+        </div>
+
+        <h2>2. Peta Konsep JavaScript (Fokus Statistik)</h2>
+        <h3>2.1. Mean (Rata-rata) 🧮</h3>
+        <p>Menggunakan <code>.reduce()</code>, alat terbaik untuk **agregasi** (mengumpulkan/meringkas semua elemen menjadi satu nilai).</p>
+        <pre><code>
+const jumlah = angkaValid.reduce((total, angka) => total + angka, 0);
+const rataRata = jumlah / angkaValid.length; 
+        </code></pre>
+        <p><strong>Spesifik:</strong> <code>reduce</code> secara otomatis melakukan *loop* dan menjaga nilai total (akumulator), membuat penjumlahan jauh lebih ringkas daripada *loop* <code>for</code> manual.</p>
+
+        <h3>2.2. Median (Nilai Tengah) 🧭</h3>
+        <p>Memerlukan <code>.sort()</code> dengan fungsi pembanding yang benar, diikuti dengan logika Genap/Ganjil.</p>
+        <pre><code>
+const angkaUrut = [...angkaValid].sort((a, b) => a - b);
+// ... logika genap/ganjil ...
+        </code></pre>
+        <p><strong>Spesifik:</strong> <code>(a, b) => a - b</code> adalah **wajib** agar pengurutan dilakukan secara numerik, bukan berdasarkan abjad string (misalnya, agar 10 tidak dianggap lebih kecil dari 5).</p>
+
+        <h3>2.3. Modus (Paling Sering Muncul) 🎯</h3>
+        <p>Menggunakan **Object** (yang berfungsi sebagai *Hash Map* atau *Frequency Map*) untuk menghitung kemunculan dengan cepat.</p>
+        <pre><code>
+const frekuensi = {};
+angkaValid.forEach(angka => {
+    frekuensi[angka] = (frekuensi[angka] || 0) + 1;
+});
+// ... kemudian mencari nilai maksimum di objek frekuensi ...
+        </code></pre>
+        <p><strong>Spesifik:</strong> Penggunaan <code>(frekuensi[angka] || 0) + 1</code> adalah trik umum yang efisien untuk menaikkan hitungan. Jika angkanya belum ada, ia dihitung sebagai 0 lalu ditambah 1.</p>
+        
+        <h2>3. Soal Latihan Interaktif (Uji Pemahaman)</h2>
+        <div class="soal-container">
+            <h3>Soal 1: Pembersihan Data</h3>
+            <p>Jika <code>stringInput</code> adalah <code>"5,NaN, 10, "</code>, metode JavaScript mana yang bertanggung jawab untuk menghilangkan string <code>"NaN"</code>?</p>
+            
+            <input type="radio" name="q1" value="a"> A. <code>.map(s => s.trim())</code><br>
+            <input type="radio" name="q1" value="b"> B. <code>.filter(Boolean)</code><br>
+            <input type="radio" name="q1" value="c"> C. <code>.map(Number)</code><br>
+            <input type="radio" name="q1" value="d"> D. <code>.filter(n => !isNaN(n))</code><br>
+            
+            <button onclick="checkAnswer(1, 'd')">Cek Jawaban Soal 1</button>
+            <div id="result1" class="hasil-soal"></div>
+        </div>
+
+        <div class="soal-container">
+            <h3>Soal 2: Agregasi (Mean)</h3>
+            <p>Fungsi <code>.reduce()</code> pada perhitungan Mean menggunakan parameter awal <code>0</code>. Apa yang diwakili oleh angka <code>0</code> ini?</p>
+            
+            <input type="radio" name="q2" value="a"> A. Jumlah data yang diolah.<br>
+            <input type="radio" name="q2" value="b"> B. Nilai rata-rata target.<br>
+            <input type="radio" name="q2" value="c"> C. Nilai awal untuk variabel total (akumulator).<br>
+            <input type="radio" name="q2" value="d"> D. Indeks pertama dari *array*.<br>
+            
+            <button onclick="checkAnswer(2, 'c')">Cek Jawaban Soal 2</button>
+            <div id="result2" class="hasil-soal"></div>
+        </div>
+
+        <div class="soal-container">
+            <h3>Soal 3: Modus (Frekuensi)</h3>
+            <p>Mengapa perhitungan Modus menggunakan struktur **Object** (misalnya <code>frekuensi = {}</code>) daripada *Array* lain?</p>
+            
+            <input type="radio" name="q3" value="a"> A. Objek diperlukan untuk pengurutan numerik.<br>
+            <input type="radio" name="q3" value="b"> B. Objek dapat menyimpan nilai unik sebagai **Kunci** (Angka) dan jumlahnya sebagai **Nilai** (Frekuensi).<br>
+            <input type="radio" name="q3" value="c"> C. Karena Modus hanya bisa dihitung dari data string.<br>
+            <input type="radio" name="q3" value="d"> D. Karena Objek lebih mudah dibagi dua untuk mencari nilai tengah.<br>
+            
+            <button onclick="checkAnswer(3, 'b')">Cek Jawaban Soal 3</button>
+            <div id="result3" class="hasil-soal"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Fungsi untuk memeriksa jawaban soal latihan
+        function checkAnswer(questionNumber, correctAnswer) {
+            const name = 'q' + questionNumber;
+            const resultId = 'result' + questionNumber;
+            const selectedAnswer = document.querySelector(`input[name="${name}"]:checked`);
+            const resultDiv = document.getElementById(resultId);
+
+            resultDiv.classList.remove('correct', 'incorrect');
+            resultDiv.innerHTML = '';
+
+            if (selectedAnswer) {
+                if (selectedAnswer.value === correctAnswer) {
+                    resultDiv.classList.add('correct');
+                    resultDiv.innerHTML = "✅ Benar! Jawaban Anda Tepat.";
+                } else {
+                    resultDiv.classList.add('incorrect');
+                    resultDiv.innerHTML = "❌ Salah. Coba tinjau kembali bagian penjelasan kode di atas.";
+                }
+            } else {
+                resultDiv.classList.add('incorrect');
+                resultDiv.innerHTML = "Silakan pilih salah satu jawaban.";
+            }
+        }
+    </script>
+
+</body>
+</html>

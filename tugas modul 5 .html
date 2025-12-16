@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta Paling Halus ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variabel Warna Premium Baru (Maroon & Soft Gold) */
+        :root {
+            --primary-color: #A52A2A; /* Maroon Klasik */
+            --accent-color: #FFC04D; /* Soft Gold/Apricot */
+            --bg-color: #0c021c; /* Indigo Sangat Gelap, Kaya */
+            --card-bg-color: rgba(255, 255, 255, 0.12);
+            --text-main: #FFFFFF;
+            --text-secondary: #e0e0e0;
+        }
+
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.5s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; 
+            position: relative;
+        }
+
+        /* -------------------- KONTEN SURAT (Elegan & Nyaman Dilihat) -------------------- */
+        .love-letter {
+            background-color: var(--card-bg-color);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--accent-color);
+            border-radius: 25px;
+            padding: 50px 40px;
+            max-width: 90%;
+            width: 580px; 
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+
+        /* Efek Pop-up yang halus */
+        .love-letter:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 192, 77, 0.4);
+        }
+
+        .pre-header {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9em;
+            letter-spacing: 4px; 
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .recipient {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em; 
+            color: var(--text-main);
+            margin-bottom: 25px;
+            font-weight: 700;
+            line-height: 1.1;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+            animation: textGlow 4s infinite alternate;
+        }
+
+        .message {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1em;
+            line-height: 1.8; /* Baris tinggi yang nyaman */
+            margin: 30px 0;
+            /* PERUBAHAN DI SINI: WARNA PUTIH DAN BOLD */
+            font-weight: 600; /* Menjadikan teks tebal/bold */
+            color: var(--text-main); /* Mengubah warna menjadi putih */
+            /* Akhir Perubahan */
+            border-top: 2px solid rgba(255, 192, 77, 0.5); 
+            border-bottom: 2px solid rgba(255, 192, 77, 0.5);
+            padding: 25px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em; 
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: 20px;
+            line-height: 1.2;
+            animation: signatureGlow 3s infinite alternate;
+        }
+        
+        .closing {
+            font-size: 1em;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Animasi CSS */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px var(--text-main); }
+            50% { text-shadow: 0 0 15px var(--accent-color), 0 0 25px rgba(255, 192, 77, 0.7); }
+            100% { text-shadow: 0 0 5px var(--text-main); }
+        }
+        
+        @keyframes signatureGlow {
+            0% { text-shadow: 0 0 5px var(--accent-color); }
+            50% { text-shadow: 0 0 10px var(--accent-color), 0 0 20px rgba(255, 192, 77, 0.5); }
+            100% { text-shadow: 0 0 5px var(--accent-color); }
+        }
+
+        /* -------------------- KANVAS ANIMASI -------------------- */
+        #love-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+        }
+        
+        /* -------------------- RESPONSIVITAS -------------------- */
+        @media (max-width: 600px) {
+            .love-letter {
+                padding: 30px 20px;
+                border-radius: 15px;
+            }
+
+            .recipient {
+                font-size: 2.5em;
+                margin-bottom: 15px;
+            }
+
+            .message {
+                font-size: 0.95em;
+                line-height: 1.6;
+                padding: 15px 0;
+            }
+
+            .signature {
+                font-size: 2em;
+            }
+            
+            .pre-header {
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="love-canvas"></canvas>
+
+    <div class="love-letter">
+        <p class="pre-header">SURAT CINTA ABADI</p>
+        <h1 class="recipient">Belahan Jiwaku</h1>
+        
+        <p class="message">
+            Kamu adalah kejutan terindah yang pernah diberikan oleh semesta kepadaku. 
+            Setiap hari, kamu mengajariku bahwa cinta adalah tempat yang tenang dan penuh warna.
+            Di saat-saat paling hening, hatiku bergema hanya untukmu. 
+            <br><br>
+            Aku menantikan setiap momen yang akan kita rajut bersama.
+        </p>
+        
+        <p class="closing">
+            Salam hangat dariku untuk mu yang kucintai sepenuh hati   
+        </p>
+        <p class="signature">
+            Edgardo ❤️
+        </p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('love-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let hearts = [];
+        const heartCount = 35; 
+        const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-color'); 
+
+        // Fungsi untuk menggambar Hati (sangat sederhana, tanpa rotasi)
+        function drawHeart(x, y, size, color) {
+            ctx.fillStyle = color;
+            ctx.font = `${size}px sans-serif`;
+            ctx.fillText('❤️', x, y); 
+        }
+
+        class Heart {
+            constructor() {
+                this.reset();
+            }
+            
+            reset() {
+                this.y = -Math.random() * canvas.height; 
+                this.x = Math.random() * canvas.width;
+                this.size = Math.random() * 15 + 10; 
+                this.speed = Math.random() * 0.8 + 0.2; 
+                this.color = Math.random() > 0.9 ? accentColor : `rgba(165, 42, 42, ${Math.random() * 0.4 + 0.6})`;
+                this.wind = Math.random() * 0.4 - 0.2; 
+                this.waveOffset = Math.random() * 10; 
+            }
+
+            update() {
+                this.y += this.speed;
+                this.x += this.wind + Math.sin(this.y * 0.005 + this.waveOffset) * 0.5; 
+                
+                if (this.y > canvas.height + this.size) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                drawHeart(this.x, this.y, this.size, this.color);
+            }
+        }
+
+        // Inisialisasi Hati
+        for (let i = 0; i < heartCount; i++) {
+            hearts.push(new Heart());
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(12, 2, 28, 0.1)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height); 
+
+            hearts.forEach(heart => {
+                heart.update();
+                heart.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            animate();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jelajah Kuliner - 15 Animasi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="navbar-jelajah-kuliner-.css">
+       <link rel="stylesheet" href="section-kritik_khususberanda.css" />
+<link rel="stylesheet" href="4.CSS.tambahkan-jelajahkuliner.css"/>
+<link rel="stylesheet" href="section-footer.css">
+<link rel="stylesheet" href="1.CSS.beranda-jelajahkuliner.css">
+
+
+<style>
+
+        .header h1 {
+        color: #ffffff;
+        font-size: 1.5em;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .logout-btn {
+        background: transparent;
+        color: #ffffff;
+        padding: 8px 20px;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+      }
+
+      .logout-btn:hover {
+        background: #ffffff;
+        color: #fedf00;
+      }
+
+      /* Profile Section */
+      .profile-section {
+    padding: 50px 30px 40px;
+    margin-top: -190px;
+    border-radius: 20px;
+    border: 2px solid;
+      }
+
+      .profile-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 40px;
+        max-width: 935px;
+        margin: 0 auto;
+      }
+
+      .profile-image-container {
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .profile-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+.edit-image-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+      .edit-image-btn input[type="file"] {
+        display: none;
+      }
+
+      .edit-image-btn:hover {
+        transform: scale(1.1);
+        background: #e74c3c;
+      }
+
+      .profile-details {
+        flex: 1;
+        color: #ffffff;
+      }
+
+.username-display {
+    font-size: 2em;
+    font-weight: 600;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: black;
+    font-family: 'Inter';
+    text-align: left;
+}
+
+
+
+.username-display:hover {
+        color: #fff3cd;
+      }
+
+      .username-edit {
+        display: none;
+        margin-bottom: 10px;
+      }
+
+      .username-input {
+        width: 100%;
+        max-width: 300px;
+        padding: 10px 15px;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        font-size: 1em;
+        margin-bottom: 10px;
+        background: white;
+      }
+
+      .save-username-btn {
+        padding: 10px 20px;
+        background: #ff6b6b;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .save-username-btn:hover {
+        background: #e74c3c;
+      }
+
+.profile-email {
+    color: #000000;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+    text-align: left;
+}     
+
+
+.profile-bio {
+    color: #000000;
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 500px;
+    text-align: left;
+}
+
+.bio-edit {
+        display: none;
+        margin-bottom: 20px;
+      }
+
+      .bio-textarea {
+        width: 100%;
+        max-width: 500px;
+        padding: 10px 15px;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        font-size: 0.95em;
+        margin-bottom: 10px;
+        background: white;
+        resize: vertical;
+        min-height: 80px;
+        font-family: "Inter", sans-serif;
+      }
+
+      .edit-profile-btn {
+        padding: 10px 25px;
+        background: #ffffff;
+        color: #000000;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+        text-align: left;
+   }
+
+      .edit-profile-btn:hover {
+        background: transparent;
+        color: #ffffff;
+      }
+
+      /* Stats Row */
+      .stats-row {
+        display: flex;
+        gap: 30px;
+        margin-top: 20px;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+.stat-number {
+    display: block;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #000000;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85em;
+    color: #000000;
+    margin-top: 2px;
+}
+
+      /* Tabs */
+      .tabs-container {
+        background: linear-gradient(135deg, #fedf00 0%, #f6c100 100%);
+        margin: 20px 20px 0;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        position: sticky;
+        top: 71px;
+        z-index: 99;
+      }
+
+      .tabs {
+        display: flex;
+        justify-content: center;
+        max-width: 935px;
+        margin: 0 auto;
+      }
+
+      .tab {
+        flex: 1;
+        padding: 15px 20px;
+        background: transparent;
+        border: none;
+        color: #f8f9fa;
+        font-weight: 600;
+        font-size: 0.95em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+      }
+
+      .tab.active {
+        color: #ffffff;
+        border-bottom-color: #ffffff;
+      }
+
+      .tab:hover {
+        color: #ffffff;
+      }
+
+      /* Posts Grid */
+      .posts-container {
+        padding: 20px;
+        max-width: 935px;
+        margin: 0 auto;
+      }
+
+      .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .post-card {
+        position: relative;
+        aspect-ratio: 1;
+        overflow: hidden;
+        cursor: pointer;
+        background: #333;
+        border-radius: 15px;
+      }
+
+      .post-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .post-overlay {
+        display: none;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+        color: #ffffff;
+      }
+
+      .empty-state-icon {
+        font-size: 5em;
+        margin-bottom: 20px;
+        opacity: 0.7;
+      }
+
+      .empty-state-text {
+        font-size: 1.2em;
+        color: #fff3cd;
+        font-weight: 500;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .modal-content h3 {
+        margin-bottom: 15px;
+        color: #4a4a4a;
+        font-size: 1.3em;
+      }
+
+      .modal-content p {
+        margin-bottom: 30px;
+        color: #666;
+      }
+
+      .modal-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .modal-btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-confirm {
+        background: #ff6b6b;
+        color: white;
+      }
+
+      .btn-confirm:hover {
+        background: #e74c3c;
+      }
+
+      .btn-cancel {
+        background: #e0e0e0;
+        color: #4a4a4a;
+      }
+
+      .btn-cancel:hover {
+        background: #d0d0d0;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.2em;
+        }
+
+        .profile-header {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .profile-image {
+          width: 100px;
+          height: 100px;
+        }
+
+        .profile-details {
+          width: 100%;
+        }
+
+        .stats-row {
+          justify-content: center;
+          gap: 40px;
+        }
+
+        .username-display {
+          font-size: 1.5em;
+        }
+
+        .posts-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .posts-grid {
+          gap: 1px;
+        }
+
+        .overlay-stat {
+          font-size: 0.9em;
+          gap: 5px;
+        }
+      }
+    
+
+</style>
+  </head>
+  <body style="overflow-x: hidden;">
+    <header class="navbar nav-anime-4">
+      <div class="navbar-brand">
+        <a href="#">Jelajah Kuliner</a>
+      </div>
+      <nav class="navbar-links" id="navbarLinks">
+        <ul class="nav-anime-1">
+          <li><a href="1.1.beranda.html" style=" color: #d67c00; " >Beranda</a></li>
+          <li><a href="2.1.kuliner.html">Kuliner</a></li>
+          
+            <li><a href="4.1.tambahkan.html">Tambahkan</a></li>
+          
+          <li><a href="3.tentangkami.html">Tentang Kami</a></li>
+        </ul>
+      </nav>
+
+      <img src="iko.png" class="logio">
+
+      <div class="navbar-icons">
+        <button class="icon-button" id="theme-toggle" aria-label="Ganti Tema">
+          <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+                <button class="icon-button" aria-label="Notifikasi">
+          <i class="fas fa-bell"></i>
+        </button>
+        <a href="profile.html">
+        <button class="icon-button" aria-label="Profil"> 
+          <i class="fas fa-user"></i>
+        </button> 
+      </a>
+        <button
+          class="hamburger"
+          id="hamburger-button"
+          aria-label="Menu Mobile"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div style="height: 200px"></div>
+
+
+
+          <div class="container">
+      <!-- Profile Section -->
+      <div class="profile-section">
+        <div class="profile-header">
+          <div class="profile-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&q=80"
+              alt="Profile"
+              class="profile-image"
+              id="profileImage"
+            />
+            <label
+              class="edit-image-btn"
+              for="fileInput"
+              title="Ganti foto profil"
+            >
+              <i class="fas fa-camera"></i>
+              <input
+                type="file"
+                id="fileInput"
+                accept="image/*"
+                onchange="handleImageUpload(event)"
+              />
+            </label>
+          </div>
+
+          <div class="profile-details">
+            <div
+              class="username-display"
+              id="usernameDisplay"
+              onclick="editUsername()"
+            >
+              Budi Santoso
+            </div>
+            <div class="username-edit" id="usernameEdit">
+              <input
+                type="text"
+                class="username-input"
+                id="usernameInput"
+                value="Budi Santoso"
+              />
+              <button class="save-username-btn" onclick="saveUsername()">
+                <i class="fas fa-save"></i> Simpan
+              </button>
+            </div>
+
+            <p class="profile-email">
+              <i class="fas fa-envelope"></i> budi.santoso@email.com
+            </p>
+
+            <p class="profile-bio" id="bioDisplay">
+              Pecinta kuliner tradisional Jawa. Senang berbagi resep dan foto
+              makanan khas Jawa yang autentik dan lezat!
+              <i class="fas fa-drumstick-bite"></i>
+            </p>
+            <div class="bio-edit" id="bioEdit">
+              <textarea class="bio-textarea" id="bioTextarea">
+Pecinta kuliner tradisional Jawa. Senang berbagi resep dan foto makanan khas Jawa yang autentik dan lezat! 🍛</textarea
+              >
+              <button class="save-username-btn" onclick="saveBio()">
+                <i class="fas fa-save"></i> Simpan Bio
+              </button>
+            </div>
+
+            <button
+              class="edit-profile-btn"
+              id="editProfileBtn"
+              onclick="toggleEditMode()"
+            >
+              <i class="fas fa-edit"></i> Edit Profile
+            </button>
+
+            <div class="stats-row">
+              <div class="stat-item">
+                <span class="stat-number" id="postCount">4</span>
+                <span class="stat-label">Postingan</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="likeCount">164</span>
+                <span class="stat-label">Like</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="commentCount">41</span>
+                <span class="stat-label">Komentar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab active" data-tab="posts">
+            <i class="fas fa-th"></i> Postingan
+          </button>
+          <button class="tab" data-tab="liked">
+            <i class="fas fa-heart"></i> Disukai
+          </button>
+        </div>
+      </div>
+
+      <!-- Posts Grid -->
+      <div class="posts-container">
+        <div class="posts-grid" id="postsGrid">
+          <!-- Posts akan ditampilkan di sini -->
+        </div>
+      </div>
+    </div>
+
+<section class="kritik" style="margin-top: 500px;">
+    <img src="sayur.png" class="aset">
+    <img src="sayur2.png" class="aset2">
+    <h1 class="h1-kritik">Yuk, Tulis Kritik dan Saranmu Disini</h1>
+    <h2 class="h2-kritik">Terima kasih sudah mengunjungi website kami jangan lupa beritahu orang orang terdekat mu untuk mengunjungi website ini juga ya,jelajah kuliner cita rasa kuliner jawa </h2>
+    <textarea class="kotak-kritik" placeholder="Tulis kesan,kritik, atau saran mu disini..."></textarea>
+    <button class="button">kirim</button>
+
+</section>
+
+<section class="footer">
+
+<div class="footer"></div>
+<div class="footer-brand">
+<a href="#">
+  Jelajah Kuliner
+</a>
+
+</div> 
+<p class="h">Jelajah Kuliner , Cita Rasa Kuliner Jawa </p>
+
+      <nav class="footer-bar" id="navbarLinks">
+        <ul class="nav-anime-1">
+          <li><a href="1.1.beranda.html" style="opacity: 100%;">Beranda</a></li>
+          <li><a href="2.1.kuliner.html" >Kuliner</a></li>
+          <div class="active">
+            <li><a href="4.1.tambahkan.html ">Tambahkan</a></li>
+          </div>
+          <li><a href="3.tentangkami.html" >Tentang Kami</a></li>
+        </ul>
+      </nav>
+
+      <img src="iko.png" class="logo-footer">
+
+
+<div class="line"></div>
+<div class="official">© 2025 Jelajah Kuliner. dibuat oleh Edba</div>
+<div class="icon">
+<i class="fa-brands fa-x-twitter"></i>
+<i class="fa-brands fa-facebook-f"></i>
+<i class="fa-brands fa-instagram"></i>
+</div>
+</section>
+<script src="kulinero.js"></script>
+    <script>
+
+
+// 1. Dapatkan elemen tombol berdasarkan ID-nya
+const tombol = document.getElementById('tombolPindah');
+
+// 2. Tambahkan event listener untuk mendeteksi klik
+tombol.addEventListener('click', function() {
+    // 3. Tentukan URL halaman tujuan
+    const urla = '4.1.tambahkan.html'; // Ganti dengan nama file halaman tujuan Anda
+
+    // 4. Ubah lokasi jendela ke URL tujuan
+    // Ini akan memuat halaman baru di jendela yang sama
+    window.location.href = urla;
+
+    // Jika Anda ingin membuka halaman di tab/jendela baru, gunakan:
+    // window.open(urlTujuan, '_blank');
+});
+
+
+
+
+const oi = document.getElementById('lihatSelengkapnya');
+
+// 2. Tambahkan event listener untuk mendeteksi klik
+oi.addEventListener('click', function() {
+    // 3. Tentukan URL halaman tujuan
+    const urlb = '2.1.kuliner.html'; // Ganti dengan nama file halaman tujuan Anda
+
+    // 4. Ubah lokasi jendela ke URL tujuan
+    // Ini akan memuat halaman baru di jendela yang sama
+    window.location.href = urlb;
+
+    // Jika Anda ingin membuka halaman di tab/jendela baru, gunakan:
+    // window.open(urlTujuan, '_blank');
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const body = document.body;
+    const hamburgerButton = document.getElementById("hamburger-button");
+    const navbarLinks = document.getElementById("navbarLinks");
+    const navbar = document.querySelector(".navbar");
+    const navLinks = document.querySelectorAll(".navbar-links a");
+    const sections = document.querySelectorAll(".content h2");
+
+    // --- Tambahan: Logika Like/Love Button ---
+// Ambil SEMUA elemen yang memiliki class 'like-toggle'
+const likeButtons = document.querySelectorAll(".oki"); 
+
+// Loop melalui setiap elemen yang ditemukan
+likeButtons.forEach(button => {
+    // Tambahkan event listener untuk SETIAP tombol/div
+    button.addEventListener("click", () => {
+        // Cek apakah tombol ini sudah memiliki kelas 'liked'
+        const isLiked = button.classList.contains("liked");
+        
+        if (!isLiked) {
+            // Aksi Like: Tambahkan kelas CSS aktif (misal: 'liked')
+            button.classList.add("liked");
+            // isLiked = true; (Variabel lokal tidak diperlukan lagi)
+        } else {
+            // Aksi Un-like: Hapus kelas CSS aktif
+            button.classList.remove("liked");
+            // isLiked = false;
+        }
+    });
+});
+
+
+
+
+
+const hovering = document.querySelectorAll(".poli"); 
+
+// Loop melalui setiap elemen yang ditemukan
+likeButtons.forEach(button => {
+    // Tambahkan event listener untuk SETIAP tombol/div
+    button.addEventListener("hover", () => {
+        // Cek apakah tombol ini sudah memiliki kelas 'liked'
+        const hovering = button.classList.contains("hovering");
+        
+        if (!hovering) {
+            // Aksi Like: Tambahkan kelas CSS aktif (misal: 'liked')
+            button.classList.add("hovering");
+            // isLiked = true; (Variabel lokal tidak diperlukan lagi)
+        } else {
+            // Aksi Un-like: Hapus kelas CSS aktif
+            button.classList.remove("hovering");
+            // isLiked = false;
+        }
+    });
+});
+
+    // --- Dark Mode & Hamburger Logic ---
+    function applyTheme(isDarkMode) {
+        if (isDarkMode) {
+            body.classList.add("dark-mode");
+            themeIcon.classList.remove("fa-moon");
+            themeIcon.classList.add("fa-sun");
+            localStorage.setItem("theme", "dark");
+        } else {
+            body.classList.remove("dark-mode");
+            themeIcon.classList.remove("fa-sun");
+            themeIcon.classList.add("fa-moon");
+            localStorage.setItem("theme", "light");
+        }
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    if (savedTheme === "dark" || (savedTheme === null && prefersDark)) {
+        applyTheme(true);
+    } else {
+        applyTheme(false);
+    }
+
+    themeToggle.addEventListener("click", () => {
+        const isDarkMode = body.classList.contains("dark-mode");
+        applyTheme(!isDarkMode);
+    });
+
+    hamburgerButton.addEventListener("click", () => {
+        navbarLinks.classList.toggle("active");
+    });
+
+    navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            if (navbarLinks.classList.contains("active")) {
+                setTimeout(() => {
+                    navbarLinks.classList.remove("active");
+                }, 50);
+            }
+        });
+    });
+
+    // --- Sticky & Scroll Animations Logic (Nav-Anime 13, 14, 15) ---
+    function handleScroll() {
+        // Logic untuk Nav-Anime 13 (Shrink) & 14 (Color Shift)
+        if (window.scrollY > 100) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+
+        // Logic untuk Nav-Anime 15 (Segment Indicator/Active State)
+        let current = "";
+        sections.forEach((section) => {
+            // Cek jika posisi scroll sudah melewati batas atas section
+            const sectionTop = section.offsetTop - 150;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute("id");
+            }
+        });
+
+        navLinks.forEach((link) => {
+            link.classList.remove("active");
+            // Note: Perlu memastikan section ID sesuai dengan href di navLinks
+            if (link.getAttribute("href").includes(current)) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+});    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

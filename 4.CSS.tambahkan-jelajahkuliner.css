@@ -1,0 +1,815 @@
+/* === BASE STYLES & FONT === */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  background-color: #ffffffff;
+  color: #333;
+  transition: background-color 0.3s, color 0.3s;
+  box-sizing: border-box;
+}
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #f4f4f4;
+}
+h1 {
+  display: block;
+  font-size: clamp(0.45em, 5vw, 3em);
+  margin-block-start: 0.67em;
+  margin-block-end: -7.33em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  font-weight: bold;
+  unicode-bidi: isolate;
+  margin-top: 92px;
+}
+.post {
+margin-left: 4em;
+    margin-top: 0px;
+    margin-bottom: 1px;}
+
+/*NAMA PLACEHOLDER
+/*=================================*/
+.nama {
+font-size: clamp(0.45em, 5vw, 1em);
+    font-weight: bold;
+    unicode-bidi: isolate;
+    margin-right: 444px;
+    margin-top: -20px;
+}
+
+.masukan-nama textarea {
+width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: 15px 21px 0px -110px;
+    border-radius: 16px;
+    color: rgb(0, 0, 0);
+    border: 2px solid rgb(0, 0, 0);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';}
+
+
+.dark-mode .masukan-nama textarea {
+width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: 15px 21px 0px -110px;
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 1);
+    border: 2px solid rgba(255, 255, 255, 1);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';}
+
+
+
+
+
+
+
+
+
+/*=====================================*/
+
+/*JUDUL PLACEHOLDER*/
+/*======================================*/
+
+.judul {
+font-size: clamp(0.45em, 5vw, 1em);
+    font-weight: bold;
+    unicode-bidi: isolate;
+    margin-right: 444px;
+    margin-top: 25px;
+    margin-bottom: 0px;
+}
+
+.masukan-judul textarea {
+width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: 15px 20px 70px -110px;
+    border-radius: 16px;
+    color: rgba(0, 0, 0, 1);
+    border: 2px solid rgba(0, 0, 0, 1);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';}
+
+
+
+    .dark-mode .masukan-judul textarea {
+width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: 15px 20px 70px -110px;
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 1);
+    border: 2px solid rgba(255, 255, 255, 1);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';}
+
+
+/*KATEGORI PLACEHOLDER*/
+/*============================================*/
+
+.kategori {
+    font-size: clamp(0.45em, 5vw, 1em);
+    font-weight: bold;
+    unicode-bidi: isolate;
+    margin-right: -537px;
+    margin-top: -302px;
+    margin-bottom: 78px;
+}
+
+.pilih-kategori textarea {
+    width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: -83px -950px 70px -142px;
+    border-radius: 16px;
+    color: rgb(0, 0, 0);
+    border: 2px solid rgb(0, 0, 0);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';
+}
+
+
+.dark-mode .pilih-kategori textarea {
+    width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: -83px -950px 70px -142px;
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 1);
+    border: 2px solid rgba(255, 255, 255, 1);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';
+}
+
+/*===============================================*/
+
+
+
+/*LOKASI-PLACEHOLDER------------------------------------*/
+
+.lokasi {
+    font-weight: 600;
+    margin-right: -517px;
+    margin-top: -44px;
+    margin-bottom: 0px;
+}
+.masukan-lokasi textarea {
+    width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: -5px -955px 10px -142px;
+    border-radius: 16px;
+    color: rgba(0, 0, 0, 1);
+    border: 2px solid rgba(0, 0, 0, 1);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';
+}
+
+.dark-mode .masukan-lokasi textarea {
+    width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: -5px -955px 10px -142px;
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 1);
+    border: 2px solid rgba(255, 255, 255, 1);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';
+}
+/*============================================================*/
+
+
+.Deskripsi {
+  margin-right: 414px;
+  margin-top: 20px;
+  margin-bottom: 0px;
+  font-weight: bold;
+}
+.kotak1[type="text"] {
+  margin-left: 1px;
+  margin-top: 1px;
+  width: 400px;
+  height: 40px;
+  background: transparent; /* Atau #222 jika Anda ingin latar belakang hitam */
+  color: #000000;
+}
+
+.kotak {
+  margin-left: 1px;
+  margin-top: 1px;
+}
+
+/* 1. Target elemen TEXTAREA yang berada di dalam div.des1 */
+.des1 textarea {
+  /* Properti Layout dan Ukuran */
+  width: 840px; /* Tambahkan kembali width yang hilang */
+  height: 230px;
+  min-width: 100px;
+  min-height: auto;
+  box-sizing: border-box; /* Pertahankan ini agar padding tidak menambah ukuran total */
+  resize: none; /* Mencegah pengguna mengubah ukuran textarea */
+
+  /* Properti Spasi dan Posisi */
+  /* Hati-hati: margin-left ini akan menggeser textarea 259px ke kanan */
+  margin-left: 250px;
+  margin-right: 20px;
+
+  /* Properti Padding untuk Placeholder di ATAS */
+  padding-left: 14px;
+  padding-top: 14px; /* ⬅️ Mengatur jarak placeholder dari batas atas */
+  padding-bottom: 14px; /* Mengatur jarak dari batas bawah */
+  font-family: "inter";
+  /* Properti Visual */
+  border-radius: 16px;
+  /* Perbaikan: gunakan border lengkap dan kode hex 6 digit */
+  border: 2px solid #000000;
+
+  /* Perbaikan: background transparan dan warna teks */
+  background: transparent; /* Atau #222 jika Anda ingin latar belakang hitam */
+  color: #000000; /* Warna teks yang diketik pengguna */
+
+  /* Properti yang Dihapus/Diperbaiki: */
+  /* padding-right: -10px; (Dihapus karena nilai negatif tidak valid) */
+}
+/* Pastikan textarea Anda memiliki overflow agar scroll bar muncul */
+.des1 textarea {
+  /* ... properti textarea lainnya seperti width, height, padding, border, background ... */
+
+  /* Penting: Pastikan overflow-y diatur untuk menampilkan scroll bar */
+  overflow-y: auto; /* 'auto' akan menampilkan scroll bar hanya jika konten melampaui */
+  /* Atau 'scroll' jika Anda ingin scroll bar selalu terlihat */
+}
+
+/* ===== Styling untuk Browser WebKit (Chrome, Edge, Safari) ===== */
+
+/* 1. Mengubah lebar scroll bar */
+.des1 textarea::-webkit-scrollbar {
+  width: 6px;
+  height: 5px; /* Sedikit lebih lebar agar lebih mudah terlihat dan dipegang */
+  background-color: transparent; /* Pastikan area di luar thumb transparan */
+}
+
+/* 2. Styling untuk Track (jalur) scroll bar */
+.des1 textarea::-webkit-scrollbar-track {
+  background: #2a2a2a00; /* Warna latar belakang jalur scroll bar yang sedikit lebih terang dari background utama */
+  border-radius: 30px; /* Sedikit melengkung */
+}
+
+/* 3. Styling untuk Thumb (batang geser) scroll bar */
+.des1 textarea::-webkit-scrollbar-thumb {
+  background-color: #55555500; /* Warna abu-abu yang lebih lembut */
+  border-radius: 5px; /* Sesuai dengan track */
+  border: 2px solid #2a2a2a00; /* Memberikan padding visual antara thumb dan track */
+}
+
+/* 4. Efek saat mouse diarahkan (hover) pada Thumb */
+.des1 textarea::-webkit-scrollbar-thumb:hover {
+  background-color: #77777700; /* Warna sedikit lebih terang saat di-hover */
+}
+
+/* ===== Styling untuk Firefox ===== */
+
+.des1 textarea {
+  /* Mengubah warna thumb dan track */
+  /* thumb-color track-color */
+  scrollbar-color: #797979 #2a2a2a00;
+
+  /* Mengubah lebar scroll bar */
+  scrollbar-width: bold; /* 'thin' agar tidak terlalu tebal */
+}
+.dark-mode .des1 textarea {
+  background: transparent; /* Atau #222 jika Anda ingin latar belakang hitam */
+  color: #ffffff; /* Warna teks yang diketik pengguna */
+  border: 2px solid #ffffff;
+}
+.foto {
+    margin-right: 444px;
+    font-weight: bold;
+    margin-top: 140px;
+}
+/* Pastikan textarea Anda memiliki overflow agar scroll bar muncul */
+
+/* ===== Styling untuk Browser WebKit (Chrome, Edge, Safari) ===== */
+
+/* 1. Mengubah lebar scroll bar */
+/* 2. Styling untuk Track (jalur) scroll bar */
+
+.des2 input[type="file"]{
+  /* Properti Layout dan Ukuran */
+  width: 253px;
+  height: 55px;
+  min-width: 100px;
+  min-height: auto;
+  box-sizing: border-box;
+  resize: none;
+  margin-right: 250px;
+  padding-left: 40px;
+  padding-top: 16px;
+  padding-bottom: 14px;
+  font-family: "inter";
+  border-radius: 16px;
+  border: 2px solid #000000;
+  background: transparent;
+  color: #000000;
+  margin-top: 12px;
+  padding-right: 19px;
+}
+
+
+
+.dark-mode .des2 input[type="file"]{
+  /* Properti Layout dan Ukuran */
+  width: 253px;
+  height: 55px;
+  min-width: 100px;
+  min-height: auto;
+  box-sizing: border-box;
+  resize: none;
+  margin-right: 250px;
+  padding-left: 40px;
+  padding-top: 16px;
+  padding-bottom: 14px;
+  font-family: "inter";
+  border-radius: 16px;
+  border: 2px solid #ffffffff;
+  background: transparent;
+  color: #000000;
+  margin-top: 12px;
+  padding-right: 19px;
+}
+
+
+/* 1. Sembunyikan Input File Asli */
+.hidden-file-input {
+    /* Absolutly essential to hide it but keep it functional */
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1; 
+}
+
+/* 2. Styling Tombol Kustom dengan Kustomisasi Anda */
+.custom-file-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 15px;
+    background-color: transparent;
+    color: #8f8f8f;
+    border: 2px solid black;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, color 0.3s;
+    margin-left: -165px;
+    margin-top: 15px;
+    font-family: 'Inter';
+    font-weight: 100;
+    font-size: 13px;
+    position:absolute;
+      margin-left: -252px;
+    margin-top: 15px;
+}
+
+.dark-mode .custom-file-label {
+display: inline-flex;
+    align-items: center;
+    padding: 14px 15px;
+    background-color: transparent;
+    color: #8f8f8f;
+    border: 2px solid white;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, color 0.3s;
+  margin-left: -252px;
+    margin-top: 15px;    font-family: 'Inter';
+    font-weight: 100;
+    font-size: 13px;
+    position:absolute;
+}
+
+.custom-file-label:hover {
+    /* Opsional: Efek saat di-hover, misalnya mengubah background menjadi abu-abu muda */
+    background-color: #f0f0f0; 
+    color: black;
+}
+
+/* Styling Ikon (Pastikan ikon juga berwarna hitam) */
+.custom-icon {
+ margin-right: 7px;
+    font-size: 20px;
+}/* 3. Styling Ikon */
+.custom-icon {
+    margin-right: 8px; /* Jarak antara ikon dan teks */
+    font-size: 20px; /* Ukuran Ikon */
+}
+
+/* 4. Styling Display Nama File (Opsional) */
+#file_name_display {
+    margin-left: 15px;
+    color: #555;
+    font-style: italic;
+}
+/* Properti yang Dihapus/Diperbaiki: */
+/* padding-right: -10px; (Dihapus karena nilai negatif tidak valid) */
+
+/* Pastikan textarea Anda memiliki overflow agar scroll bar muncul */
+
+.dark-mode .des2 textarea {
+  /* Properti Layout dan Ukuran */
+  width: 253px;
+  height: 55px;
+  min-width: 100px;
+  min-height: auto;
+  box-sizing: border-box;
+  resize: none;
+  margin-right: 250px;
+  padding-left: 40px;
+  padding-top: 16px;
+  padding-bottom: 14px;
+  font-family: "inter";
+  border-radius: 16px;
+  border: 2px solid #ffffffff;
+  background: transparent;
+  color: #ffffffff;
+  margin-top: 12px;
+  padding-right: 19px;
+}
+ /* ... properti textarea lainnya seperti width, height, padding, border, background ... */
+
+  /* Penting: Pastikan overflow-y diatur untuk menampilkan scroll bar */
+  /* Atau 'scroll' jika Anda ingin scroll bar selalu terlihat */
+
+.button1{
+width: 140px;
+    height: 51px;
+margin-left: -365px;
+    margin-top: 90px;    border-radius: 16px;
+    font-size: 16px;
+    font-family: 'Inter';
+    background-color: black;
+    border: none;
+    color: white;
+font-weight:600;
+}
+
+
+
+.button1:hover{
+opacity:90%;
+}
+
+
+.dark-mode .button1 {
+    width: 140px;
+    height: 51px;
+margin-left: -365px;
+    margin-top: 90px;    border-radius: 16px;
+    font-size: 16px;
+    font-family: Inter;
+    background-color: rgb(255, 200, 0);
+    border: none;
+    color: black;
+    font-weight: 600;
+}
+
+
+
+.koki{
+
+width: 355px;
+    height: 577px;
+    border-radius: 30px;
+    position: absolute;
+    margin-top: -880px;
+    margin-left: -140px;
+       background-image: linear-gradient(to bottom, #ffffffff 10%,  #e7fcfd 100%);
+
+    overflow: hidden;
+
+
+
+
+
+
+
+}
+
+
+.dark-mode .koki {
+    width: 355px;
+    height: 577px;
+    border-radius: 30px;
+    position: absolute;
+    margin-top: -880px;
+    margin-left: -140px;
+    background-image: linear-gradient(to bottom, #18181800 10%, #FFE500 61%, #F6C300 100%);
+    overflow: hidden;
+
+}
+.foto-koki {
+    position: absolute;
+    width: 582px;
+    height: 798px;
+    margin-top: -141px;
+    margin-left: -315px;
+}
+  /* --- CSS --- */
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 50px;
+    margin-left: -220px;
+}
+
+/* --- HTML --- */
+
+.teks-makanan-pouler{
+
+  display: block;
+  font-size: clamp(0.45em, 5vw, 3em);
+  margin-block-start: 0.67em;
+  margin-block-end: -7.33em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  font-weight: bold;
+  unicode-bidi: isolate;
+  margin-top: 220px;
+
+
+}
+
+
+.teks-makanan {
+    width: 305px;
+    height: 78px;
+    position: absolute;
+    margin-top: 205px;
+    text-align: left;
+    color: black;
+    margin-left: -205pxpx;
+    cursor: pointer;
+}
+.dark-mode .teks-makanan {
+
+    color: white;
+    
+}
+
+
+   
+.masukan-lokasi1 textarea {
+    width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: -5px -955px 10px -142px;
+    border-radius: 16px;
+    color: black;
+    border: 2px solid black;
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';
+    margin-left: -252px;
+    margin-top: 360px;
+    position: absolute;
+}
+
+
+.dark-mode .masukan-lokasi1 textarea {
+    width: 350px;
+    height: 40px;
+    min-width: 100px;
+    min-height: auto;
+    padding-top: 20px;
+    padding-left: 20px;
+    margin: -5px -955px 10px -142px;
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 1);
+    border: 2px solid rgba(255, 255, 255, 1);
+    background: 0px center;
+    resize: none;
+    font-family: 'Inter';
+    margin-left: -252px;
+    margin-top: 360px;
+    position: absolute;
+}
+
+
+
+
+.lokasi1 {
+    font-weight: 600;
+    margin-top: 340px;
+    margin-bottom: 0px;
+    position: absolute;
+    margin-left: 255px;
+}
+
+
+
+
+
+.fa-solid {
+    color: #a2a1a1ff;
+    margin-top: 25px;
+    margin-left: 0px;
+}
+
+.fa-solid:hover{ 
+            transform: scale(1.05);}
+
+
+
+.fa-solid fa-utensils fa-sm{
+color:white;
+
+
+}            
+
+
+.liked .fa-solid{
+color:red;
+    margin-top: 25px;
+    margin-left: 0px;
+
+
+}
+
+.grid-item{
+
+    padding: 22px;
+    text-align: center;
+    color: white;
+    border-radius: 4px;
+    width: 290px;
+    height: 163px;
+    margin-left: -3px;
+    border-radius: 20px;
+    margin-top: 380px;
+background-size:cover;
+margin-bottom:30px;
+
+}
+
+img.img-tambahkan {
+    margin-top: 28px;
+    width: 335px;
+    height: 207px;
+    border-radius: 40px;
+    padding: 22px;
+    margin-left: -43px;
+    object-fit: cover;
+    position: relative;
+    top: -68px;
+    margin-bottom: -279px;
+}
+.bundar {
+    background-color: #fcfcfc;
+    width: 48px;
+    height: 48px;
+    border-radius: 220px;
+    margin-left: 250px;
+    position: absolute;
+    margin-top: -7px;
+    cursor: pointer;
+}
+
+.teks-makanan {
+    width: 286px;
+    height: 78px;
+    position: absolute;
+    margin-top: 205px;
+    text-align: left;
+    color: black;
+    margin-left: -20px;
+    cursor:pointer;
+}
+
+.fa-utensils {
+    color: #a2a1a1ff;
+    margin-left: -160px;
+    position: absolute;
+    margin-top: 300px;
+  }
+
+.dark-mode .fa-utensils {
+    color:white;
+    margin-left: -160px;
+    position: absolute;
+    margin-top: 300px;}
+
+.tulisan-kategori {
+    width: 180px;
+    height: 167px;
+    margin-top: 291px;
+    margin-left: -10px;
+    font-family: 'Inter';
+    position: absolute;
+    color: black;
+    font-size: 14px;
+}
+.dark-mode .tulisan-kategori {
+    position: absolute;
+    color:white;
+  
+}
+
+
+
+
+
+
+
+
+
+
+/* Gaya Tombol Bundar Anda sebelumnya */
+/*/* ---------------------------------- */
+        /* CSS Tombol Bundar */
+        /* ---------------------------------- 
+        .bundar {
+            background-color: #fcfcfc;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%; /* Menggunakan 50% untuk memastikan bundar 
+            position: absolute;
+            top: -25px; /* Menggunakan top/right/left/bottom 
+            right: 10px; /* Atur posisi agar di kanan atas item 
+            display: flex; /* Untuk memposisikan ikon di tengah 
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Tambahkan bayangan untuk visual 3D 
+            transition: opacity 0.3s, transform 0.3s;
+            cursor: pointer; /* Menandakan elemen bisa diklik */
+        
+
+        /* Reaksi HOVER (Berubah menjadi 90% opacity) 
+        .bundar:hover {
+            opacity: 90%;
+            transform: scale(1.05);  Sedikit membesar saat di-hover */
+        }
+/*
+        .fa-solid {
+            color: #a2a1a1; /* Warna abu-abu default 
+            transition: color 0.3s, transform 0.3s;
+        }
+        
+        /* ---------------------------------- */
+        /* CSS REAKSI KLIK (Kelas .liked) */
+        /* ---------------------------------- */
+        /* Kelas ini ditambahkan ke .bundar saat di-klik oleh JavaScript 
+        .bundar.liked .fa-solid {
+            color: #ff0000; /* Warna Merah Penuh saat diklik 
+            transform: scale(1.2); /* Ikon membesar sedikit saat aktif 
+        }
+
+        .bundar.liked {
+            background-color: #fff0f0; /* Latar belakang bundar sedikit memerah saat aktif 
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5); /* Efek cahaya merah 
+        } 
+        */
+
+

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+
+<style>   
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container-atas {
+  position: relative;
+  background-image: url(img/batak2.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(225, 225, 225, 0.65);
+  backdrop-filter: blur(1px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.logo h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 500;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1.8px solid rgba(60, 45, 35, 0.8);
+  border-radius: 50px;
+  padding: 6px 14px;
+  background: rgba(225, 225, 225, 0.1);
+  backdrop-filter: blur(10px);
+  width: 260px;
+  transition: all 0.3s ease;
+  overflow: visible;
+}
+
+.search-box:hover {
+  background: rgba(225, 225, 225, 0.2);
+  border-color: rgba(50, 35, 25, 0.9);
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #333;
+  padding: 6px;
+}
+
+.search-box input::placeholder {
+  color: #333;
+  opacity: 0.7;
+}
+
+.search-box button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+  padding: 0p;
+}
+
+.search-box button:hover {
+  transform: scale(1.1);
+}
+
+.search-box svg {
+  stroke: #3a2f28;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+/* Hero Section */
+.hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 80px;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  max-width: 500px;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.hero-text p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+.h2 {
+    display: block;
+    font-size: 2.5em;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+    position: absolute;
+    margin-left: 260px;
+    width: 1000px;
+    margin-top: 12px;
+}
+
+.oi {
+    width: 180px;
+    height: 50px;
+    border-color: 2px solid rgb(0, 0, 0);
+    background-color: transparent;
+    position: absolute;
+    border: 2px solid black;
+    margin-top: 300px;
+    margin-left: -154px;
+    border-radius: 30px;
+    position: absolute;
+}
+
+.button-click{
+background-color: aquamarine;
+font-family:'Inter';
+color: black;
+
+
+
+
+}
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 50px;
+    margin-left: 140px;
+}
+.grid-item {
+    background-color: aqua;
+    padding: 22px;
+    text-align: center;
+    border-radius: 4px;
+    width: 350px;
+    height: 400px;
+    margin-left: -3px;
+    border-radius: 20px;
+    margin-top: 150px;
+}
+.teks {
+    font-family: 'Inter';
+    color: black;
+    font-weight: 600;
+    font-size: 24px;
+    text-align: left;
+    margin-top: 260px;
+    position: absolute;
+    margin-left: 15px;
+    margin-top: 210px;
+    width: 200px;
+    height: 70px;
+}
+
+
+.oi {
+    width: 180px;
+    height: 50px;
+    border-color: 2px solid rgb(0, 0, 0);
+    background-color: transparent;
+    position: absolute;
+    border: 2px solid black;
+    margin-top:300px;
+    margin-left: -154px;
+    border-radius: 30px;
+    position: absolute;
+}
+/* Font & reset */
+
+
+</style>
+
+</head>
+<body>
+!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarian Tradisional Indonesia</title>
+  <LINK REL="stylesheet" TYPE="text/css" HREF="styleLandingPage.css">
+</head>
+<body>
+  <!-- Header -->
+<div class="container-atas">
+  <header class="navbar">
+    <div class="logo">
+      <img src="img/logowebsite.jpg" alt="Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#Beranda">Beranda</a></li>
+        <li><a href="#Tentang">Tentang</a></li>
+        <li><a href="#Jelajah">Jelajah</a></li>
+      </ul>
+    </nav>
+    <div class="search-box">
+      <input type="text" >
+      <button>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+          fill="none" stroke="#3a2f28" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10" cy="10" r="7"></circle>
+          <line x1="21" y1="21" x2="15.65" y2="15.65"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Tarian Tradisional</h1>
+      <p>
+        Setiap langkah dalam tari tradisional bukan hanya gerak, melainkan kisah yang hidup. Mari lestarikan, cintai, dan sebarkan keindahan budaya Nusantara kepada dunia.
+      </p>
+    </div>
+  </section>
+</div>
+<section class="section-tarian">
+  <p class="h2">Tarian Yang Sangat Populer di Jawa Timur</p>
+
+    <div class="grid-container">
+  <div class="grid-item">
+    <p class="teks">bla bala bla bla</p>
+    <button class="oi">ganti aja katanya</button>
+  </div>
+
+    <div class="grid-item">  
+    <p class="teks">bla bala bla bla</p>
+        <button class="oi">ganti aja katanya</button>
+
+</div>  
+    <div class="grid-item"> 
+    <p class="teks">bla bala bla bla</p>
+        <button class="oi">ganti aja katanya</button>
+
+</div>  
+
+
+</body>
+</html>

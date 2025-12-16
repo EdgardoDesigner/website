@@ -1,0 +1,573 @@
+.teks-kategori-kuliner {
+  text-align: left;
+  margin-top: 450px;
+  margin-left: -140px;
+  margin-bottom: 20px;
+  font-size: 35px;
+  font-weight: 600;
+  font-family: "Inter";
+  color: black;
+  position: absolute;
+}
+
+.dark-mode .teks-kategori-kuliner {
+  color: white;
+}
+
+.container-grid-konten-utama {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-left: -175px;
+  margin-top: 200px;
+}
+
+.kategori-beranda {
+  width: 205px;
+  height: 48px;
+  border-radius: 30px;
+  background-image: linear-gradient(to bottom, #00000000 20%, #bcf3ff69 100%);
+  margin-top: 531px;
+  margin-left: 16px;
+  margin-bottom: 1px;
+  padding-top: 174px;
+  padding-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000a1;
+}
+
+.dark-mode .kategori-beranda {
+  width: 205px;
+  height: 48px;
+  border-radius: 30px;
+  background-image: linear-gradient(to bottom, #ffe10100 10%, #f6c100 100%);
+  margin-top: 531px;
+  margin-left: 16px;
+  margin-bottom: 1px;
+  padding-top: 174px;
+  padding-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000a1;
+}
+
+.dark-mode.kategori-beranda: hover {
+  background-image: linear-gradient(
+      to bottom,
+      rgba(255, 225, 0, 1) 10%,
+      #f6c100 90%
+    )
+    important!;
+  border-color: 2px solid #f6a400ff important!;
+  scale: 1.5 important!;
+  cursor: pointer;
+}
+
+.foto-beranda {
+  width: 1200px;
+  height: 511px;
+  border-radius: 30px;
+  margin-top: -191px;
+  margin-left: -100px;
+  margin-bottom: 1px;
+  padding-top: 40px;
+  position: absolute;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(231, 249, 253, 0.98) 0%,
+    #bcf3ffc7 100%
+  );
+}
+
+.dark-mode .foto-beranda {
+  background-image: linear-gradient(to bottom, #fedf00 0%, #f6c100 100%);
+}
+
+.container-kategori-beranda {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-left: 36px;
+  margin-right: 160px;
+}
+
+.lihat-semua-kuliner {
+  width: 200px;
+  height: 60px;
+  background-color: #e7fafe;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: "Inter";
+  color: black;
+  margin-top: 440px;
+  margin-left: 479px;
+  position: absolute;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.dark-mode .lihat-semua-kuliner {
+  width: 200px;
+  height: 60px;
+  background-color: #f6c100;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: "Inter";
+  color: black;
+  margin-top: 440px;
+  margin-left: 479px;
+  position: absolute;
+  border-radius: 16px;
+  border: none;
+}
+
+.daftar-kuliner {
+  position: absolute;
+  margin-top: -50px;
+  font-size: 48px;
+  text-align: center;
+  margin-left: 260px;
+  font-family: "Inter";
+  font-weight: 600;
+  color: black;
+}
+
+.dark-mode .daftar-kuliner {
+  color: white;
+}
+
+.container-kategori-beranda {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-left: 36px;
+  margin-right: 160px;
+}
+
+.konten-utama {
+  width: 355px;
+  height: 390px;
+  border-radius: 30px;
+  background-image: linear-gradient(to bottom, #e7f9fd00 0%, #bcf3ff 100%);
+  margin-left: 48px;
+  margin-top: 62px;
+  padding-right: 15px;
+  padding-left: 15px;
+  padding-bottom: 90px;
+}
+
+.dark-mode .konten-utama {
+  background-image: linear-gradient(
+    to bottom,
+    #18181800 18%,
+    #ffe101 50%,
+    #f6c300 100%
+  );
+}
+
+.oki {
+  width: 48px;
+  height: 48px;
+  background-color: white;
+  position: absolute;
+  border-radius: 100px;
+  margin-left: 290px;
+  margin-top: 85px;
+}
+.liked .fa-solid.fa-heart.fa-xl {
+  color: red;
+  margin-top: 3px;
+  margin-left: -22px;
+  position: absolute;
+  font-size: 25px;
+  width: 44px;
+  padding-bottom: 21px;
+  padding-top: 23px;
+  border-radius: 130px;
+  cursor: pointer;
+}
+.fa-solid.fa-heart.fa-xl {
+  color: #a2a1a1ff;
+  margin-top: 3px;
+  margin-left: -24px;
+  position: absolute;
+  width: 48px;
+  padding-bottom: 21px;
+  padding-top: 23px;
+  border-radius: 130px;
+  cursor: pointer;
+}
+
+img {
+  width: 350px;
+  height: 210px;
+  border-radius: 10px;
+  margin-top: 70px;
+}
+
+img.makanan-berat {
+  width: 304px;
+  height: 543px;
+  position: absolute;
+  margin-top: -341px;
+  margin-left: -90px;
+}
+
+img.makanan-ringan {
+  width: 495px;
+  height: 655px;
+  margin-top: -380px;
+  margin-left: -186px;
+  position: absolute;
+}
+
+img.makanan-berkuah {
+  width: 545px;
+  height: 790px;
+  position: absolute;
+  margin-top: -500px;
+  margin-left: -240px;
+}
+
+img.makanan-tidak-berkuah {
+  width: 370px;
+  height: 560px;
+  margin-top: -340px;
+  margin-left: -120px;
+  position: absolute;
+}
+
+section.beranda-tentangkami {
+  height: 330px;
+  margin-top: 130p;
+}
+
+.teks-yuk-cari-tahu {
+  position: absolute;
+  margin-top: 200px;
+  margin-left: -120px;
+  font-size: 48px;
+  font-weight: 600;
+  font-family: "Inter";
+  width: 615px;
+  height: 95px;
+  text-align: left;
+}
+
+.teks-dua {
+  position: absolute;
+  margin-top: 360px;
+  margin-left: -120px;
+  width: 519px;
+  height: 84px;
+  font-size: 16px;
+  text-align: left;
+}
+
+.button-tentang-kami {
+  position: absolute;
+  font-weight: 600;
+  color: black;
+  width: 166px;
+  height: 60px;
+  border-radius: 16px;
+  font-size: 16px;
+  margin-left: -625px;
+  margin-top: 480px;
+  border: none;
+  background-color: #e7fafe;
+  cursor: pointer;
+}
+
+.dark-mode .button-tentang-kami {
+  background-color: #f6c100;
+
+}
+
+
+.button-tentang-kami:hover{
+opacity:80%;
+
+
+
+
+}
+.dark-mode .koki-beranda {
+  position: absolute;
+  background-image: linear-gradient(to bottom, #b0f905 0%, #f6c300 100%);
+  width: 570px;
+  height: 475px;
+  margin-top: 125px;
+  margin-left: 570px;
+  border-radius: 30px;
+}
+
+.koki-beranda {
+  position: absolute;
+  background-image: linear-gradient(to bottom, #ffffff 0%, #e7f9fd 100%);
+  width: 570px;
+  height: 475px;
+  margin-top: 125px;
+  margin-left: 570px;
+  border-radius: 30px;
+}
+
+.jelajah-kuliner {
+  position: absolute;
+  width: 144px;
+  height: 45px;
+  background-color: white;
+  color: black;
+  margin-top: -144px;
+  margin-left: 1px;
+}
+
+.jelajah-kuliner-hero {
+  position: absolute;
+  font-size: 70px;
+  font-family: "inter";
+  font-weight: 600;
+  color: black;
+  width: 506px;
+  height: 77px;
+  margin-top: -100px;
+  margin-left: -20px;
+}
+
+.jagonya-kuliner-hero {
+  position: absolute;
+  font-size: 16px;
+  font-family: "Inter";
+  font-weight: 400;
+  color: black;
+  width: 500px;
+  height: 56px;
+  margin-top: 20px;
+  margin-left: -15px;
+  text-align: justify;
+}
+
+.kolom-pencarian-hero {
+  width: 360px;
+  height: 60px;
+  padding-top: 30px;
+  padding-left: 20px;
+  border-radius: 28px;
+  color: #000000;
+  margin-top: 110px;
+  resize: none;
+  position: absolute;
+  font-size: 20px;
+  font-family: "Inter";
+  margin-left: -540px;
+  padding-right: 180px;
+}
+
+.kolom-pencarian-hero::-webkit-scrollbar {
+  width: 6px;
+  height: 5px; /* Sedikit lebih lebar agar lebih mudah terlihat dan dipegang */
+  background-color: transparent; /* Pastikan area di luar thumb transparan */
+}
+
+/* 2. Styling untuk Track (jalur) scroll bar */
+.kolom-pencarian-hero::-webkit-scrollbar-track {
+  background: #2a2a2a00; /* Warna latar belakang jalur scroll bar yang sedikit lebih terang dari background utama */
+  border-radius: 30px; /* Sedikit melengkung */
+}
+
+/* 3. Styling untuk Thumb (batang geser) scroll bar */
+.kolom-pencarian-hero::-webkit-scrollbar-thumb {
+  background-color: #55555500; /* Warna abu-abu yang lebih lembut */
+  border-radius: 5px; /* Sesuai dengan track */
+  border: 2px solid #2a2a2a00; /* Memberikan padding visual antara thumb dan track */
+}
+
+/* 4. Efek saat mouse diarahkan (hover) pada Thumb */
+.kolom-pencarian-hero ::-webkit-scrollbar-thumb:hover {
+  background-color: #77777700; /* Warna sedikit lebih terang saat di-hover */
+}
+
+/* ===== Styling untuk Firefox ===== */
+
+.kolom-pencarian-hero {
+  /* Mengubah warna thumb dan track */
+  /* thumb-color track-color */
+  scrollbar-color: #797979 #2a2a2a00;
+}
+
+.button-pencarian-hero {
+  position: absolute;
+  font-size: 20px;
+  font-family: "Inter";
+  font-weight: 600;
+  color: white;
+  background-color: black;
+  width: 145px;
+  height: 60px;
+  margin-top: 128px;
+  margin-left: -145px;
+  border-radius: 16px;
+  border: 1px solid black;
+  cursor: pointer;
+  
+}
+
+.button-pencarian-hero:hover{
+
+opacity:80%;
+
+
+
+
+}
+
+
+button.daftar {
+    margin-left: 30px;
+    height: 40px;
+    width: 90px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    background-color: #e7fafe;
+    font-family: 'Inter';
+}
+
+button.daftar:hover{
+
+opacity: 80%;
+
+
+}
+
+
+.dark-mode button.daftar {
+    margin-left: 30px;
+    height: 40px;
+    width: 90px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+      background-image: linear-gradient(to bottom, #fedf00 0%, #f6c100 100%);
+
+    font-family: 'Inter';
+}
+
+
+
+.kuliner-khas {
+  position: absolute;
+  font-size: 32px;
+  font-family: "Inter";
+  font-weight: 800;
+  color: black;
+  margin-top: 250px;
+  margin-left: 25px;
+}
+
+img.foto-hero {
+  position: absolute;
+  width: 545px;
+  height: 551px;
+  margin-top: -191px;
+  margin-left: 56px;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  border-top-left-radius: 0px;
+  object-fit: cover;
+  border-bottom-left-radius: 0px;
+}
+
+i.fa-solid.fa-utensils.fa-sm {
+  color: black;
+  font-size: 18px;
+  margin-left: -340px;
+  margin-top: 440px;
+}
+
+.kategori-konten-utama {
+  position: absolute;
+  width: auto;
+  height: 17px;
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Inter";
+  margin-top: 149px;
+  padding-left: 45px;
+  cursor: default;
+}
+.teks-konten-utama {
+  position: absolute;
+  font-size: 24px;
+  font-weight: 600;
+  color: black;
+  font-family: "Inter";
+  margin-top: 5px;
+  margin-left: 4px;
+  width: 337px;
+  height: 49px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.konten-utama-fix {
+  width: 350px;
+  height: 210px;
+  border-radius: 10px;
+  object-fit: none;
+}
+
+img.koki-beranda-tentangkami {
+  height: 1559px;
+  width: 1030px;
+  margin-top: -387px;
+  margin-left: -253px;
+}
+
+img.daging {
+  position: absolute;
+  margin-top: -1680px;
+  height: 718px;
+  width: 504px;
+  margin-left: -397px;
+}
+img.bawang {
+  width: 493px;
+  height: 645px;
+  position: absolute;
+  margin-top: -1428px;
+  margin-left: -125px;
+}
+
+img.sawi {
+  width: 357px;
+  height: 560px;
+  margin-top: -1210px;
+  position: absolute;
+  margin-left: 61px;
+}
+
+img.daging {
+  position: absolute;
+  margin-top: -1680px;
+  height: 718px;
+  width: 504px;
+  margin-left: -397px px;
+}
+img.bawang {
+  width: 493px;
+  height: 645px;
+  position: absolute;
+  margin-top: -1428px;
+  margin-left: -125px;
+}
+
+img.tomat {
+  position: absolute;
+  width: 415px;
+  height: 590px;
+  margin-top: -1089px;
+  margin-left: -459px;
+}

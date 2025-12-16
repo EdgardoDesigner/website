@@ -1,0 +1,130 @@
+/* Penyesuaian untuk mode gelap */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  background-color: #ffffffff;
+  color: #333;
+  transition: background-color 0.3s, color 0.3s;
+  box-sizing: border-box;
+}
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #f4f4f4;
+}
+h1 {
+  display: block;
+  font-size: clamp(0.45em, 5vw, 3em);
+  margin-block-start: 0.67em;
+  margin-block-end: -7.33em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  font-weight: bold;
+  unicode-bidi: isolate;
+  margin-top: 92px;
+}
+.post {
+  margin-left: 4em;
+}
+
+.aset {
+  position: absolute;
+  width: 545px;
+  height: 515px;
+  top: 0px;
+  left: -120px;
+}
+
+.button {
+  width: 160px;
+  height: 60px;
+  font-family: "Inter";
+  background-color: black;
+  color: white;
+  border-radius: 16px;
+  position: absolute;
+  bottom: 80px;
+  right: 390px;
+  border: none;
+  z-index: 10;
+  font-weight: 600;
+  cursor:pointer;
+}
+.button:hover {
+  opacity: 60%;
+}
+
+.kritik {
+  position: relative;
+  border-radius: 60px;
+  background-color: #e7fcfd;
+  width: 1280px;
+  height: 400px;
+  margin-left: -140px;
+  margin-top: 60px;
+  overflow: hidden;
+}
+
+.dark-mode .kritik {
+  border-radius: 60px;
+  background-image: linear-gradient(to bottom, #ffe101 50%, #f6c100 100%);
+  width: 1280px;
+  height: 400px;
+  margin-left: -140px;
+  margin-top: 60px;
+  position: relative;
+
+  overflow: hidden;
+}
+
+.kotak-kritik {
+  background-color: white;
+  font-family: "Inter";
+  border: none;
+  position: absolute;
+  border-radius: 20px;
+  margin-top: 452px;
+  margin-left: -240px;
+  height: relative;
+  box-sizing: border-box;
+  padding-left: 15px;
+  padding-right: 181px;
+  padding-top: 30px;
+  width: 505px;
+  height: 80px;
+  resize: none;
+  z-index: 10;
+}
+
+.aset2 {
+  position: absolute;
+  width: 471px;
+  height: 765px;
+  top: -55px;
+  left: 865px;
+}
+
+.h1-kritik {
+  color: black;
+  font-family: "Inter";
+  font-weight: ;
+  font-size: 48px;
+  margin-top: 92px;
+  padding-bottom: -21px;
+  margin-left: 5px;
+}
+
+.h2-kritik {
+  font-size: 16px;
+  position: absolute;
+  margin-top: 375px;
+  color: black;
+  width: 686px;
+  font-weight: 500;
+  margin-left: 309px;
+}
+
+.fa-solid {
+  margin-top: 0px;
+  margin-left: 0px;
+}

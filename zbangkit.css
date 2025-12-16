@@ -1,0 +1,360 @@
+/* ======================= */
+/* HEADER / NAVBAR STYLING */
+/* ======================= */
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lobster&display=swap');
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box
+
+}
+
+
+body{
+    font-family:"lobster",inter;
+    background:#353535;
+    color:#ffffff;
+    font-weight: 100;
+
+}
+
+nav{
+width: 100%;
+padding: 2rem 5%;
+background: #353535;
+border-bottom:1px solid #ffffff;
+backdrop-filter: blur(15px);
+display: flex;
+align-items: center;
+justify-content: space-between;
+
+align-items: first baseline;
+}
+
+
+.logo{
+font-size:1.8rem;
+font-weight: 700;
+color:#ffc800;
+letter-spacing:1px;}
+
+.nav-link{
+list-style: none;
+display: flex;
+gap: 3rem;
+margin-bottom: -10;
+
+
+}
+
+.nav-link li a{
+position: relative;
+font-size: 1.05rem;
+font-weight: 500;
+text-decoration:none;
+color:#ffffff;
+transition: 0.3s;
+
+}
+
+.nav-link li a:hover{
+color:#ffc800;
+text-shadow:0 0 10px #ffc800;
+}
+
+.aka{
+display: flex;
+
+}
+
+.aka{
+padding: 0.5rem 1.5rem;
+border-radius:30px;
+font-weight:600;
+font-size: 1rem;
+background:#ffc800;
+color:#ffffff;
+
+transition: 0.1s;
+cursor:pointer;
+
+
+
+
+}
+
+.aka:hover{
+    background: #ffc800;
+box-shadow:10px auto #ffffff;
+text-shadow: 10px 10px 10px 10px black
+
+}
+
+
+/*
+ * GENERAL STYLES (Adjust these as needed for your project)
+ */
+body {
+    font-family: Arial, sans-serif; /* Use a suitable font */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #353535;
+}
+
+/*
+ * HERO SECTION STYLES
+ */
+.hero-section {
+    display: flex; /* Layout the content (left) and image (right) side-by-side */
+    max-width: 1200px; /* Max width for the whole section */
+    margin: 50px auto; /* Center the section on the page */
+    border-radius: 20px; /* Rounded corners for the whole section */
+    overflow: hidden; /* Important for containing children with border-radius */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    min-height: 400px; /* Ensure a decent height */
+}
+
+/* Container for the content block (left side) */
+.oka {
+    background-color: #FFD700; /* Bright yellow color as seen in the image */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Push content to top and count to bottom */
+    flex: 1; /* Take up an equal or proportional amount of space */
+}
+
+/* Main content wrapper */
+
+    /* Styles for the text and search box */
+
+
+/* The small badge/tag */
+.badge {
+    background-color: black;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block; /* Only take up the necessary width */
+    margin-bottom: 20px;
+}
+
+/* Main heading */
+.hero-content h1 {
+    font-size: 3.5em; /* Large, prominent text */
+    margin: 0 0 15px 0;
+    color: black;
+    font-weight: bold;
+}
+
+/* Paragraph text */
+.hero-content p {
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #333;
+    max-width: 90%; /* Keep text contained */
+}
+
+/* Search box layout */
+.search-box {
+    display: flex;
+    gap: 0; /* No space between input and button */
+    border-radius: 8px;
+    overflow: hidden; /* Contain button and input */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Input field */
+.search-box input[type="text"] {
+    flex-grow: 1; /* Input takes up available space */
+    padding: 15px;
+    border: none;
+    font-size: 1em;
+    color: #333;
+    background-color: white;
+    outline: none; /* Remove focus outline if desired */
+}
+
+/* Search button */
+.search-box button {
+    background-color: black; /* Black button */
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.search-box button:hover {
+    background-color: #333;
+}
+
+/* Kuliner count text */
+.kuliner-count {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: black;
+    margin-top: 40px; /* Space from the search box */
+}
+
+/* Right side image container */
+.hero-image {
+    flex: 1; /* Take up the other half of the space */
+    position: relative;
+    border-top-right-radius: 20px; /* Match the main container's radius */
+    border-bottom-right-radius: 20px;
+    overflow: hidden;
+}
+
+/* Image styling */
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure the image covers the area without distortion */
+    display: block;
+}
+/* Styling untuk bagian Kategori Kuliner secara keseluruhan */
+.kategori-kuliner-section {
+    background-color: #333333; /* Warna latar belakang gelap */
+    padding: 60px 100px;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Penataan Header (Judul dan Tombol) */
+.kategori-header {
+    display: flex;
+    justify-content: space-between; /* Membuat judul di kiri dan tombol di kanan */
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+/* 1. Styling untuk Judul */
+.judul {
+    font-size: 2.5em; /* Ukuran font besar untuk judul */
+    font-weight: bold;
+    margin: 0;
+    color: #f0f0f0;
+}
+
+/* Styling untuk tombol "Lihat semua kuliner" */
+.lihat-semua-btn {
+    background-color: #FFD700; /* Warna kuning */
+    color: black;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.lihat-semua-btn:hover {
+    background-color: #e6c500;
+}
+
+/* Penataan Daftar Kartu */
+.kategori-list {
+    display: flex;
+    justify-content: space-between; /* Memberi jarak merata antara kartu */
+    gap: 20px; /* Jarak antar kartu */
+}
+
+/* 2. Styling untuk Kartu (Wadah luar) */
+.card {
+    flex: 1; /* Agar setiap kartu memiliki lebar yang sama */
+    max-width: 250px; /* Batasan lebar per kartu agar tidak terlalu besar */
+    height: 250px;
+    display: flex;
+    align-items: flex-end; /* Memposisikan konten di bagian bawah kartu */
+    padding-bottom: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Warna latar belakang spesifik per kartu (sesuai gambar) */
+.kategori-list .card:nth-child(1) {
+    background-color: #555555; /* Abu-abu agak terang */
+}
+
+.kategori-list .card:nth-child(2) {
+    background-color: #4CAF50; /* Hijau */
+}
+
+.kategori-list .card:nth-child(3) {
+    background-color: #6D4C41; /* Coklat gelap */
+}
+
+.kategori-list .card:nth-child(4) {
+    background-color: #795548; /* Coklat */
+}
+
+
+/* 3. Styling untuk Konten Kartu (Info, Gambar, Teks) */
+.info-card {
+    width: 100%; /* Mengisi lebar kartu */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.info-card img {
+    width: 100px; /* Ukuran ilustrasi/gambar */
+    height: 100px;
+    margin-bottom: 10px;
+    /* Optional: filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)); */
+}
+
+.info-card p {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 0;
+    color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

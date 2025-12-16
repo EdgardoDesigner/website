@@ -1,0 +1,556 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+            --color-dark: #121212;
+            --color-card: #1e1e1e;
+            --color-text-light: #000000;
+            --color-red-primary: #DC2626; /* Merah cerah untuk notifikasi */
+            --color-red-liked: #EF4444; /* Merah untuk ikon hati */
+            --color-blue-info: #2563EB;
+        }
+           /* Style untuk tombol like */
+     .tombol-like-btn { 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+            border-radius: 50%;
+            background-color: rgb(255, 255, 255);
+            transition: background-color 0.2s, transform 0.1s ease-out;
+            border: none;
+            cursor: pointer;
+            margin-top: 2px;
+            position: absolute;
+            width:48px;
+            height:48px;
+    top: -11rem; /* Sesuaikan posisi agar tampak di atas gambar */
+    right: 15px;
+            
+    border-radius: 50%;
+    padding: 8px;
+    font-size: 18px;
+    cursor: pointer; /* Jarak dari teks */
+        }
+        .tombol-lke-btn:hover {
+            background-color: rgba(255, 255, 255, 0.842);
+        }
+        .tombol-like-btn:active {
+            transform: scale(0.95); 
+        }
+
+        /* DEFINISI KELAS YANG DIMANIPULASI JAVASCRIPT */
+        
+        /* 1. Kondisi Awal/Outline */
+        .ikon-hati-sebelum {
+            width: 24px; 
+            height: 24px; 
+            fill: none; 
+            stroke: var(--color-text-light); 
+            transition: fill 0.3s ease-in-out, stroke 0.3s ease-in-out, transform 0.2s;
+        }
+        
+        /* 2. Kondisi Suka/Liked */
+        .ikon-hati-bewarna {
+            width: 24px; 
+            height: 24px; 
+            fill: var(--color-red-liked); 
+            stroke: var(--color-red-liked); 
+            transition: fill 0.3s ease-in-out, stroke 0.3s ease-in-out, transform 0.2s;
+            animation: bounce 0.3s ease-out;
+        }
+        
+        /* Keyframes untuk efek memantul */
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Style untuk Notifikasi Pop-up Kustom */
+        .custom-alert {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); 
+            color: white;
+            transition: opacity 0.5s, transform 0.5s;
+            opacity: 0;
+            transform: translateY(100%);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 200;
+            font-size: 0.875rem;
+        }
+        .bg-red-custom { background-color: var(--color-red-primary); } 
+        .bg-blue-custom { background-color: var(--color-blue-info); } 
+body {
+    font-family: Arial, sans-serif; /* Ganti dengan font yang sesuai jika ada */
+    background-color: #353535; /* Warna latar belakang utama (hitam gelap) */
+    color: #f0f0f0; /* Warna teks default */
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+section {
+    padding: 60px 80px;
+}
+
+/* ======================= */
+/* HEADER / NAVBAR STYLING */
+/* ======================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 80px;
+    background-color: #2b2b2b; /* Warna latar belakang navbar */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFD700; /* Warna kuning pada logo */
+}
+
+.navbar nav a {
+    margin: 0 15px;
+    padding: 5px 0;
+    color: #f0f0f0;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover, .navbar nav a.active {
+    color: #FFD700;
+    border-bottom: 2px solid #FFD700;
+}
+
+.user-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dark-mode-toggle, .icon-notification {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #444;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.user-profile i {
+    font-size: 18px;
+}
+
+/* ================== */
+/* HERO SECTION STYLING */
+/* ================== */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.hero-content {
+    max-width: 50%;
+}
+
+.badge {
+    background-color: #FFD700;
+    color: #212121;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin: 15px 0;
+    color: #FFD700;
+}
+
+.hero-content p {
+    margin-bottom: 25px;
+    max-width: 80%;
+}
+
+.search-box {
+    display: flex;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.search-box input {
+    flex-grow: 1;
+    padding: 15px;
+    border: none;
+    font-size: 16px;
+}
+
+.search-box button {
+    padding: 15px 25px;
+    background-color: #212121;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #444;
+}
+
+.kuliner-count {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+.hero-image {
+    max-width: 50%;
+    height: 450px; /* Atur tinggi */
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ======================= */
+/* KATEGORI SECTION STYLING */
+/* ======================= */
+.kategori-section {
+    background-color: #212121;
+    padding-top: 40px;
+}
+
+.kategori-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.kategori-header h2 {
+    font-size: 32px;
+}
+
+.btn-all-kuliner {
+    background-color: #FFD700;
+    color: #212121;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-all-kuliner:hover {
+    opacity: 0.9;
+}
+
+.kategori-list {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    text-align: center;
+}
+
+.kategori-item {
+    background-color: #363636;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 180px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.kategori-item:hover {
+    transform: translateY(-5px);
+}
+
+.kategori-item img {
+    width: 100px; /* Ukuran ikon kategori */
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* ======================= */
+/* DAFTAR MAKANAN STYLING */
+/* ======================= */
+.daftar-makanan-section {
+    padding-top: 40px;
+}
+
+.daftar-makanan-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+
+.makanan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom */
+    gap: 30px;
+    width: 1200px;
+    margin: 0 auto;
+}
+
+
+.makanan-card {
+    background-color: #363636;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    /* PENTING: Kontainer harus memiliki position: relative agar gambar absolute bekerja */
+    position: relative; 
+    transition: transform 0.3s;
+    width: 380px;
+    height: 420px;
+    background-image: linear-gradient(
+        to bottom,
+        #353535 0%, 
+        #FFE101 50%, 
+        #F6C100 100% 
+    );
+    align-content: 24px 24px 26px; /* Properti ini tidak valid, mungkin maksudnya padding? */
+}
+
+.makanan-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 0 30px #f39c12, 8px 8px 15px #243240, -8px -8px 15px #42566c;
+    transform: scale(1.04); 
+}
+
+/* --- Perubahan pada Style Gambar --- */
+.makanan-card img {
+    /* Layout dan Posisi untuk Efek Tumpang Tindih (Overlap) */
+    width: 92%; /* Memberikan margin 4% di kiri dan kanan */
+    height: 220px; /* Tinggi disesuaikan */
+    object-fit: cover;
+    display: block;
+    border-radius: 15px; /* Sudut membulat pada gambar */
+
+    /* PENGATURAN KUNCI UNTUK OVERLAP DAN MARGIN ATAS */
+    position: absolute; /* Melepaskan gambar dari alur normal */
+    top: 20px; /* Margin atas: Gambar digeser 20px ke bawah */
+    left: 50%; /* Pindahkan ke tengah kontainer */
+    transform: translateX(-50%); /* Geser balik setengah lebar gambar untuk menengahkan */
+    z-index: 2; /* Pastikan gambar berada di atas konten kartu */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); /* Tambahkan bayangan untuk efek 3D */
+    
+    /* Menghilangkan transform: scale(1.05); agar tidak mengganggu positioning absolute */
+    transition: box-shadow 0.3s, transform 0.3s; /* Pertahankan transisi */
+}
+/* --- Akhir Perubahan Gambar --- */
+
+/* Catatan: Karena gambar diposisikan secara absolute, Anda mungkin perlu menambahkan 
+   padding di bagian atas konten teks kartu (misalnya, class .content-text) 
+   sekitar 240px agar gambar tidak menimpa teks. */
+.card-info {
+    padding: 15px;
+    position: relative;
+    
+}
+
+.heart-icon {
+    position: absolute;
+    top: 100px; /* Sesuaikan posisi agar tampak di atas gambar */
+    right: 15px;
+    background-color: white;
+    color: #000000;
+    border-radius: 50%;
+    padding: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+ 
+.heart-icon:hover{
+    background-color: #ffffff;
+    color:#fc0606;
+transition :color 0,1s; 
+
+
+}
+
+.card-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.kategori-tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    color: #000000;
+}
+
+.kategori-tag i {
+    color: #FFD700;
+}
+
+/* ======================= */
+/* CRITIC SECTION STYLING */
+/* ======================= */
+.critic-section {
+    position: relative;
+    background-color: #FFD700; /* Warna kuning */
+    color: #212121;
+    text-align: center;
+    padding: 80px;
+    overflow: hidden;
+    margin-top: 50px;
+}
+
+.critic-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.critic-content h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.critic-content p {
+    margin-bottom: 30px;
+}
+
+.critic-form {
+    display: flex;
+    justify-content: center;
+}
+
+.critic-form input {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 16px;
+    width: 60%;
+    max-width: 400px;
+}
+
+.btn-kirim {
+    padding: 15px 25px;
+    background-color: #212121;
+    color: #FFD700;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-kirim:hover {
+    opacity: 0.9;
+}
+
+/* Anda perlu menambahkan latar belakang gambar (sayuran) di CSS dengan properti background-image */
+/* Karena tidak ada gambar yang disediakan, saya hilangkan bagian ini untuk menjaga kode tetap sederhana */
+
+/* ======================= */
+/* FOOTER STYLING */
+/* ======================= */
+.main-footer {
+    background-color: #212121;
+    color: #f0f0f0;
+    padding: 30px 80px 15px 80px;
+    border-top: 1px solid #363636;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #363636;
+    margin-bottom: 15px;
+}
+
+.footer-brand h3 {
+    font-size: 20px;
+    color: #f0f0f0;
+    margin-bottom: 5px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    color: #bbb;
+}
+
+.footer-nav a {
+    margin-left: 25px;
+    color: #f0f0f0;
+    transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+    color: #FFD700;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.social-links a {
+    font-size: 18px;
+    margin-left: 15px;
+    color: #bbb;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #FFD700;
+}
+  
+  
+  
+  
+  
+  
+  
+  
+  

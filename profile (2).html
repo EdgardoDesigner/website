@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Katalog Makanan Jawa</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="navbar-jelajah-kuliner-.css" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: #f5f5f5;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      .header {
+        background: linear-gradient(135deg, #fedf00 0%, #f6c100 100%);
+        padding: 15px 30px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header h1 {
+        color: #ffffff;
+        font-size: 1.5em;
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .logout-btn {
+        background: transparent;
+        color: #000000;
+        padding: 8px 20px;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+      }
+
+      /* Profile Section */
+      .profile-section {
+        background: linear-gradient(135deg, #fedf00 0%, #f6c100 100%);
+        padding: 50px 30px 40px;
+        margin: 20px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .profile-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 40px;
+        max-width: 935px;
+        margin: 0 auto;
+      }
+
+      .profile-image-container {
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .profile-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .edit-image-btn {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: #ff6b6b;
+        border: 3px solid #ffffff;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        font-size: 1.1em;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .edit-image-btn input[type="file"] {
+        display: none;
+      }
+
+      .edit-image-btn:hover {
+        transform: scale(1.1);
+        background: #e74c3c;
+      }
+
+      .profile-details {
+        flex: 1;
+        color: #000000;
+      }
+
+      .username-display {
+        font-size: 2em;
+        font-weight: 700;
+        margin-bottom: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+
+      .username-edit {
+        display: none;
+        margin-bottom: 10px;
+      }
+
+      .username-input {
+        width: 100%;
+        max-width: 300px;
+        padding: 10px 15px;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        font-size: 1em;
+        margin-bottom: 10px;
+        background: white;
+      }
+
+      .save-username-btn {
+        padding: 10px 20px;
+        background: #ff6b6b;
+        color: rgb(0, 0, 0);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .save-username-btn:hover {
+        background: #e74c3c;
+      }
+
+      .profile-email {
+        color: #000000;
+        font-size: 0.95em;
+        margin-bottom: 15px;
+      }
+
+      .profile-bio {
+        color: #000000;
+        font-size: 0.95em;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        max-width: 500px;
+      }
+
+      .bio-edit {
+        display: none;
+        margin-bottom: 20px;
+      }
+
+      .bio-textarea {
+        width: 100%;
+        max-width: 500px;
+        padding: 10px 15px;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        font-size: 0.95em;
+        margin-bottom: 10px;
+        background: white;
+        resize: vertical;
+        min-height: 80px;
+        font-family: "Inter", sans-serif;
+      }
+
+      .edit-profile-btn {
+        padding: 10px 25px;
+        background: #ffffff;
+        color: #fedf00;
+        border: 2px solid #ffffff;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+      }
+
+      .edit-profile-btn:hover {
+        background: transparent;
+        color: #ffffff;
+      }
+
+      /* Stats Row */
+      .stats-row {
+        display: flex;
+        gap: 30px;
+        margin-top: 20px;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        display: block;
+        font-size: 1.8em;
+        font-weight: 700;
+        color: #000000;
+      }
+
+      .stat-label {
+        display: block;
+        font-size: 0.85em;
+        color: #000000;
+        margin-top: 2px;
+      }
+
+      /* Tabs */
+      .tabs-container {
+        background: linear-gradient(135deg, #fedf00 0%, #f6c100 100%);
+        margin: 20px 20px 0;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        position: sticky;
+        top: 71px;
+        z-index: 99;
+      }
+
+      .logout-btn {
+    background: transparent;
+    color: #000000;
+    padding: 8px 20px;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: all 0.3s 
+ease;
+}
+.edit-profile-btn {
+    padding: 10px 25px;
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: all 0.3s 
+ease;
+    margin-top: 15px;
+}
+
+      .tabs {
+        display: flex;
+        justify-content: center;
+        max-width: 935px;
+        margin: 0 auto;
+      }
+
+      .tab {
+        flex: 1;
+        padding: 15px 20px;
+        background: transparent;
+        border: none;
+        color: #000000;
+        font-weight: 600;
+        font-size: 0.95em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+      }
+
+      .tab.active {
+        color: #000000;
+        border-bottom-color: #000000;
+      }
+
+      .tab:hover {
+        color: #000000;
+      }
+
+      /* Posts Grid */
+      .posts-container {
+        padding: 20px;
+        max-width: 935px;
+        margin: 0 auto;
+      }
+
+      .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .post-card {
+        position: relative;
+        aspect-ratio: 1;
+        overflow: hidden;
+        cursor: pointer;
+        background: #333;
+        border-radius: 15px;
+      }
+
+      .post-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .post-overlay {
+        display: none;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 80px 20px;
+        color: #000000;
+      }
+
+      .empty-state-icon {
+        font-size: 5em;
+        margin-bottom: 20px;
+        opacity: 0.7;
+      }
+
+      .empty-state-text {
+        font-size: 1.2em;
+        color: #000000;
+        font-weight: 500;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+      }
+
+      .modal-content h3 {
+        margin-bottom: 15px;
+        color: #4a4a4a;
+        font-size: 1.3em;
+      }
+
+      .modal-content p {
+        margin-bottom: 30px;
+        color: #666;
+      }
+
+      .modal-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .modal-btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-confirm {
+        background: #ff6b6b;
+        color: white;
+      }
+
+      .btn-confirm:hover {
+        background: #e74c3c;
+      }
+
+      .btn-cancel {
+        background: #e0e0e0;
+        color: #4a4a4a;
+      }
+
+      .btn-cancel:hover {
+        background: #d0d0d0;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.2em;
+        }
+
+        .profile-header {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .profile-image {
+          width: 100px;
+          height: 100px;
+        }
+
+        .profile-details {
+          width: 100%;
+        }
+
+        .stats-row {
+          justify-content: center;
+          gap: 40px;
+        }
+
+        .username-display {
+          font-size: 1.5em;
+        }
+
+        .posts-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .posts-grid {
+          gap: 1px;
+        }
+
+        .overlay-stat {
+          font-size: 0.9em;
+          gap: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <button class="logout-btn" onclick="handleLogout()">
+        <i class="fas fa-sign-out-alt"></i> Keluar
+      </button>
+    </div>
+
+    <div class="container">
+      <!-- Profile Section -->
+      <div class="profile-section">
+        <div class="profile-header">
+          <div class="profile-image-container">
+            <img
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&q=80"
+              alt="Profile"
+              class="profile-image"
+              id="profileImage"
+            />
+            <label
+              class="edit-image-btn"
+              for="fileInput"
+              title="Ganti foto profil"
+            >
+              <i class="fas fa-camera"></i>
+              <input
+                type="file"
+                id="fileInput"
+                accept="image/*"
+                onchange="handleImageUpload(event)"
+              />
+            </label>
+          </div>
+
+          <div class="profile-details">
+            <div
+              class="username-display"
+              id="usernameDisplay"
+              onclick="editUsername()"
+            >
+              Budi Santoso
+            </div>
+            <div class="username-edit" id="usernameEdit">
+              <input
+                type="text"
+                class="username-input"
+                id="usernameInput"
+                value="Budi Santoso"
+              />
+              <button class="save-username-btn" onclick="saveUsername()">
+                <i class="fas fa-save"></i> Simpan
+              </button>
+            </div>
+
+            <p class="profile-email">
+              <i class="fas fa-envelope"></i> budi.santoso@email.com
+            </p>
+
+            <p class="profile-bio" id="bioDisplay">
+              Pecinta kuliner tradisional Jawa. Senang berbagi resep dan foto
+              makanan khas Jawa yang autentik dan lezat!
+              <i class="fas fa-drumstick-bite"></i>
+            </p>
+            <div class="bio-edit" id="bioEdit">
+              <textarea class="bio-textarea" id="bioTextarea">
+Pecinta kuliner tradisional Jawa. Senang berbagi resep dan foto makanan khas Jawa yang autentik dan lezat! 🍛</textarea
+              >
+              <button class="save-username-btn" onclick="saveBio()">
+                <i class="fas fa-save"></i> Simpan Bio
+              </button>
+            </div>
+
+            <button
+              class="edit-profile-btn"
+              id="editProfileBtn"
+              onclick="toggleEditMode()"
+            >
+              <i class="fas fa-edit"></i> Edit Profile
+            </button>
+
+            <div class="stats-row">
+              <div class="stat-item">
+                <span class="stat-number" id="postCount">4</span>
+                <span class="stat-label">Postingan</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="likeCount">164</span>
+                <span class="stat-label">Like</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="commentCount">41</span>
+                <span class="stat-label">Komentar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab active" data-tab="posts">
+            <i class="fas fa-th"></i> Postingan
+          </button>
+          <button class="tab" data-tab="liked">
+            <i class="fas fa-heart"></i> Disukai
+          </button>
+        </div>
+      </div>
+
+      <!-- Posts Grid -->
+      <div class="posts-container">
+        <div class="posts-grid" id="postsGrid">
+          <!-- Posts akan ditampilkan di sini -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================
+       EDIT GAMBAR DI SINI!
+       Ganti src="..." dengan path gambar Anda
+       Contoh: src="foto/gudeg.jpg"
+       ======================================== -->
+    <div id="postsDataContainer" style="display: none">
+      <!-- Postingan Saya -->
+      <div class="data-post" data-type="my-posts">
+        <div title="Gudeg Jogja Mantap" data-likes="45" data-comments="12">
+          <img src="foto/gudeg.jpg" alt="" height="" />
+        </div>
+        <div
+          data-id="2"
+          data-src="data:image/jpeg;base64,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"
+          data-title="Soto Ayam Lamongan"
+          data-likes="38"
+          data-comments="8"
+        ></div>
+        <div
+          data-id="3"
+          data-src="https://assets.unileversolutions.com/recipes-v2/237987.jpg"
+          data-title="Rawon Daging Sapi"
+          data-likes="52"
+          data-comments="15"
+        ></div>
+        <div
+          data-id="4"
+          data-src="https://buckets.sasa.co.id/v1/AUTH_Assets/Assets/p/website/medias/page_medias/resep_rawon_daging.jpg"
+          data-title="Pecel Madiun Pedas"
+          data-likes="29"
+          data-comments="6"
+        ></div>
+      </div>
+
+      <!-- Postingan yang Disukai -->
+      <div class="data-post" data-type="liked-posts">
+        <div
+          data-id="5"
+          data-src="https://png.pngtree.com/thumb_back/fh260/background/20241231/pngtree-animasi-sate-image_16518127.jpg"
+          data-title="Nasi Liwet Solo"
+          data-likes="67"
+          data-comments="18"
+          data-author="Chef Indah"
+        ></div>
+        <div
+          data-id="6"
+          data-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ5raEI9Wm-8JJBBd2HbeRs78exEMmubHYww&s"
+          data-title="Sate Ayam Madura"
+          data-likes="89"
+          data-comments="24"
+          data-author="Warung Sate Pak Haji"
+        ></div>
+        <div
+          data-id="7"
+          data-src="https://awsimages.detik.net.id/community/media/visual/2025/09/23/resep-urap-sayuran-1758591535827_169.jpeg?w=600&q=90"
+          data-title="Gado-gado Jakarta"
+          data-likes="43"
+          data-comments="11"
+          data-author="Kuliner Nusantara"
+        ></div>
+        <div
+          data-id="8"
+          data-src="https://img.freepik.com/premium-photo/nasi-pecel-madiun-sego-pecel-is-indonesian-rice-dish_511235-12871.jpg"
+          data-title="Tumpeng Kuning"
+          data-likes="95"
+          data-comments="32"
+          data-author="Catering Ibu Siti"
+        ></div>
+        <div
+          data-id="9"
+          data-src="https://howtobali.com/wp-content/uploads/2022/06/how-bali-traditional-indonesian-culinary-food-makanan-tongseng-goat-800x600-1.jpg"
+          data-title="Rendang Padang"
+          data-likes="112"
+          data-comments="28"
+          data-author="Restoran Minang"
+        ></div>
+        <div
+          data-id="10"
+          data-src="https://asset.kompas.com/crops/WoK_UDMIGlgQcW-tj64WqxfWGsg=/114x0:958x563/1200x800/data/photo/2021/02/22/603330779a2d2.jpg"
+          data-title="Bakso Malang"
+          data-likes="76"
+          data-comments="19"
+          data-author="Bakso Pak Kumis"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div class="modal" id="logoutModal">
+      <div class="modal-content">
+        <h3><i class="fas fa-exclamation-triangle"></i> Konfirmasi Keluar</h3>
+        <p>Apakah Anda yakin ingin keluar?</p>
+        <div class="modal-buttons">
+          <a href="1.1.beranda.html"
+            ><button class="modal-btn btn-confirm" onclick="confirmLogout()">
+              <i class="fas fa-check"></i> Ya, Keluar
+            </button></a
+          >
+          <button class="modal-btn btn-cancel" onclick="closeModal()">
+            <i class="fas fa-times"></i> Batal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Data postingan - DIAMBIL DARI HTML
+      let postsData = [];
+      let likedPostsData = [];
+
+      // Load data from HTML
+      function loadPostsFromHTML() {
+        const myPostsContainer = document.querySelector(
+          '[data-type="my-posts"]'
+        );
+        const likedPostsContainer = document.querySelector(
+          '[data-type="liked-posts"]'
+        );
+
+        postsData = [];
+        likedPostsData = [];
+
+        // Load my posts
+        if (myPostsContainer) {
+          myPostsContainer.querySelectorAll("[data-id]").forEach((el) => {
+            const src = el.getAttribute("data-src");
+            if (src) {
+              postsData.push({
+                id: parseInt(el.getAttribute("data-id")),
+                image: src,
+                title: el.getAttribute("data-title"),
+                likes: parseInt(el.getAttribute("data-likes")),
+                comments: parseInt(el.getAttribute("data-comments")),
+              });
+            }
+          });
+        }
+
+        // Load liked posts
+        if (likedPostsContainer) {
+          likedPostsContainer.querySelectorAll("[data-id]").forEach((el) => {
+            const src = el.getAttribute("data-src");
+            if (src) {
+              likedPostsData.push({
+                id: parseInt(el.getAttribute("data-id")),
+                image: src,
+                title: el.getAttribute("data-title"),
+                likes: parseInt(el.getAttribute("data-likes")),
+                comments: parseInt(el.getAttribute("data-comments")),
+                author: el.getAttribute("data-author"),
+              });
+            }
+          });
+        }
+      }
+
+      let currentTab = "posts";
+      let isEditMode = false;
+
+      // Toggle Edit Mode
+      function toggleEditMode() {
+        isEditMode = !isEditMode;
+        const editBtn = document.getElementById("editProfileBtn");
+
+        if (isEditMode) {
+          editBtn.innerHTML = '<i class="fas fa-times"></i> Batal Edit';
+          editBtn.style.background = "#ff6b6b";
+          editBtn.style.color = "#FFFFFF";
+          editBtn.style.border = "2px solid #ff6b6b";
+          alert("💡 Mode Edit Aktif! Klik pada nama atau bio untuk mengedit.");
+        } else {
+          editBtn.innerHTML = '<i class="fas fa-edit"></i> Edit Profile';
+          editBtn.style.background = "#FFFFFF";
+          editBtn.style.color = "#FEDF00";
+          editBtn.style.border = "2px solid #FFFFFF";
+
+          // Hide all edit fields
+          document.getElementById("usernameDisplay").style.display = "block";
+          document.getElementById("usernameEdit").style.display = "none";
+          document.getElementById("bioDisplay").style.display = "block";
+          document.getElementById("bioEdit").style.display = "none";
+        }
+      }
+
+      // Render posts based on current tab
+      function renderPosts() {
+        const postsGrid = document.getElementById("postsGrid");
+        const dataToRender =
+          currentTab === "posts" ? postsData : likedPostsData;
+
+        if (dataToRender.length === 0) {
+          postsGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon"><i class="fas fa-inbox" style="font-size: 5em;"></i></div>
+            <div class="empty-state-text">
+              ${
+                currentTab === "posts"
+                  ? "Belum ada postingan"
+                  : "Belum ada postingan yang disukai"
+              }
+            </div>
+          </div>
+        `;
+          return;
+        }
+
+        postsGrid.innerHTML = dataToRender
+          .map(
+            (post) => `
+        <div class="post-card">
+          <img src="${post.image}" alt="${post.title}" class="post-image" onerror="this.src='https://via.placeholder.com/400?text=Error'">
+        </div>
+      `
+          )
+          .join("");
+
+        updateStats();
+      }
+
+      // Update statistics
+      function updateStats() {
+        const totalPosts = postsData.length;
+        const totalLikes = postsData.reduce((sum, post) => sum + post.likes, 0);
+        const totalComments = postsData.reduce(
+          (sum, post) => sum + post.comments,
+          0
+        );
+
+        document.getElementById("postCount").textContent = totalPosts;
+        document.getElementById("likeCount").textContent = totalLikes;
+        document.getElementById("commentCount").textContent = totalComments;
+      }
+
+      // Handle image upload from file
+      function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+          if (!file.type.startsWith("image/")) {
+            alert("❌ File harus berupa gambar!");
+            return;
+          }
+
+          if (file.size > 5 * 1024 * 1024) {
+            alert("❌ Ukuran file terlalu besar! Maksimal 5MB.");
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            document.getElementById("profileImage").src = e.target.result;
+            alert("✅ Foto profil berhasil diubah!");
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      // Edit username
+      function editUsername() {
+        if (!isEditMode) {
+          alert(
+            '⚠️ Aktifkan mode edit terlebih dahulu dengan klik tombol "Edit Profile"'
+          );
+          return;
+        }
+        document.getElementById("usernameDisplay").style.display = "none";
+        document.getElementById("usernameEdit").style.display = "block";
+        document.getElementById("usernameInput").focus();
+      }
+
+      // Save username
+      function saveUsername() {
+        const newUsername = document
+          .getElementById("usernameInput")
+          .value.trim();
+        if (newUsername) {
+          document.getElementById("usernameDisplay").textContent = newUsername;
+          document.getElementById("usernameDisplay").style.display = "block";
+          document.getElementById("usernameEdit").style.display = "none";
+          alert("✅ Nama pengguna berhasil diubah!");
+        } else {
+          alert("❌ Nama tidak boleh kosong!");
+        }
+      }
+
+      // Edit bio
+      function editBio() {
+        if (!isEditMode) {
+          alert(
+            '⚠️ Aktifkan mode edit terlebih dahulu dengan klik tombol "Edit Profile"'
+          );
+          return;
+        }
+        document.getElementById("bioDisplay").style.display = "none";
+        document.getElementById("bioEdit").style.display = "block";
+        document.getElementById("bioTextarea").focus();
+      }
+
+      // Save bio
+      function saveBio() {
+        const newBio = document.getElementById("bioTextarea").value.trim();
+        if (newBio) {
+          document.getElementById("bioDisplay").textContent = newBio;
+          document.getElementById("bioDisplay").style.display = "block";
+          document.getElementById("bioEdit").style.display = "none";
+          alert("✅ Bio berhasil diubah!");
+        } else {
+          alert("❌ Bio tidak boleh kosong!");
+        }
+      }
+
+      // Handle logout
+      function handleLogout() {
+        document.getElementById("logoutModal").style.display = "flex";
+      }
+
+      // Confirm logout
+      function confirmLogout() {
+        alert("👋 Anda telah keluar dari sistem");
+        window.location.href = "login.html";
+      }
+
+      // Close modal
+      function closeModal() {
+        document.getElementById("logoutModal").style.display = "none";
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("logoutModal");
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+
+      // Tabs functionality
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", function () {
+          document
+            .querySelectorAll(".tab")
+            .forEach((t) => t.classList.remove("active"));
+          this.classList.add("active");
+
+          // Switch tab content
+          currentTab = this.getAttribute("data-tab");
+          renderPosts();
+        });
+      });
+
+      // Make bio clickable in edit mode
+      document.getElementById("bioDisplay").addEventListener("click", editBio);
+
+      // Initialize
+      loadPostsFromHTML();
+      renderPosts();
+    </script>
+  </body>
+</html>

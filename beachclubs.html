@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beach Clubs - SE Bali</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<style>
+    /* --- Pengaturan Global & Variabel --- */
+:root {
+    --primary-color: #00796b; /* Warna utama (Hijau/Teal) */
+    --light-green: #e0f2f1;
+    --footer-bg-color: #37474f; /* Warna latar footer (Abu-abu Gelap/Hijau Tua) */
+    --text-color: #333;
+    --text-light: #555;
+    --button-color: #80cbc4;
+    --accent-yellow: #fdd835; /* Warna tombol submit newsletter */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    background-color: #f9f9f9;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* --- Top Bar --- */
+.top-bar {
+    background-color: var(--light-green);
+    padding: 0.5rem 0;
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+.top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.contact-info span {
+    margin-right: 1.5rem;
+}
+.contact-info i, .social-icons i {
+    margin-right: 0.5rem;
+    color: var(--primary-color);
+}
+.social-icons a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+/* --- Main Header & Navigasi --- */
+.main-header {
+    background-color: #ffffff;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+.logo-bali {
+    font-weight: 400;
+    color: var(--primary-color);
+}
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+.main-nav li {
+    margin-left: 1.8rem;
+}
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding-bottom: 0.5rem;
+}
+.main-nav a.active,
+.main-nav a:hover {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+.main-nav a i {
+    margin-right: 0.5rem; 
+    font-size: 0.9rem; 
+}
+
+/* --- Hero Section Halaman Beach Clubs --- */
+.hero-page {
+    height: 40vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+/* GANTI 'img/beach_clubs_hero.jpg' dengan lokasi gambar Anda */
+.hero-beach-clubs {
+    background: url('img/beach_clubs_hero.jpg') no-repeat center center/cover;
+}
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hero-page h1 {
+    font-size: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* --- Konten Utama Beach Club --- */
+.content-area {
+    padding: 3rem 0;
+}
+.text-container h2 {
+    font-size: 2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+.text-container p {
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* Bagian Alasan Utama (Grid 2 Kolom) */
+.reason-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    padding: 0 1.5rem;
+}
+.reason-list h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+.reason-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+.reason-list ul li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+.reason-list ul li::before {
+    content: "\2022"; /* Bullet point */
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1.5em;
+}
+.reason-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Tombol Primary */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+    margin-top: 1.5rem;
+}
+.btn-primary i {
+    margin-left: 0.5rem;
+}
+.btn-primary:hover {
+    background-color: #004d40;
+}
+
+/* Intro Accordion Section */
+.intro-accordion {
+    text-align: center;
+    padding: 3rem 0;
+    background-color: #ffffff; 
+}
+.intro-accordion h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Accordion Sederhana (List) */
+.accordion-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 0 3rem;
+}
+.accordion-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+.accordion-list {
+    list-style: none;
+    padding: 0;
+}
+.accordion-list li {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-light);
+}
+.accordion-list li::after {
+    content: '+';
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+/* Beach Club Top & Nightlife (Grid 2 Kolom Bawah) */
+.content-grid-bottom {
+    padding-bottom: 5rem;
+}
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+.top-clubs-card, .nightlife-card {
+    text-align: left;
+}
+.top-clubs-card img, .nightlife-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.top-clubs-card h3, .nightlife-card h3 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+.top-clubs-card p, .nightlife-card p {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* --- Footer (Call to Action & Link Detail) --- */
+.footer-cta {
+    background-color: var(--footer-bg-color);
+    color: #ffffff;
+    padding: 4rem 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.footer-left {
+    flex-basis: 35%; 
+}
+
+.footer-center {
+    flex-basis: 25%;
+    text-align: center;
+    padding-top: 1rem;
+}
+
+.footer-right-links {
+    flex-basis: 40%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-left h2 {
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.footer-left p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+    color: #cccccc;
+}
+
+.footer-left .phone, .footer-left .email, .footer-left .address {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.footer-logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1rem;
+}
+
+.quote {
+    font-style: italic;
+    line-height: 1.6;
+    color: #cccccc;
+    font-size: 0.95rem;
+    margin-top: 0;
+    padding: 0 1rem;
+}
+
+.newsletter h4 {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.newsletter form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.newsletter input[type="email"] {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 0.9rem;
+}
+
+.newsletter button {
+    background-color: var(--accent-yellow);
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    color: white;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.link-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.link-column a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.link-column a:hover {
+    color: var(--accent-yellow);
+}
+
+/* --- Responsiveness (Sederhana) --- */
+@media (max-width: 992px) {
+    .reason-grid {
+        grid-template-columns: 1fr;
+    }
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-content {
+        flex-wrap: wrap;
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-left, .footer-center, .footer-right-links {
+        flex-basis: 100%;
+        margin-bottom: 2rem;
+    }
+    .footer-right-links {
+        justify-content: space-around;
+    }
+}
+@media (max-width: 576px) {
+    .top-bar .container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .main-nav ul {
+         display: none;
+    }
+}
+</style>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +50 788 680 641</span>
+                <span><i class="fas fa-envelope"></i> bali@email.com</span>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <img src="image/logo-bali.jpg" alt="logo-bali">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Diskon</a></li>
+                    <li><a href="#">Akomodasi</a></li>
+                    <li><a href="#">Aktivitas</a></li>
+                    <li><a href="#"><i class="fas fa-cocktail"></i> Nightlife</a></li>
+                    <li><a href="#" class="active">Beach Clubs</a></li>
+                    <li><a href="#">Bali Tips</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-page hero-beach-clubs">
+            <div class="hero-overlay">
+                <h1>Beach Clubs</h1>
+            </div>
+        </section>
+        
+        <section class="content-area">
+            <div class="container text-container">
+                <h2>Beach Club Terbaik di Bali</h2>
+                <p>Tidak ada yang dapat mengalahkan keindahan Bali sebagai sebuah surga tropis. Pemandangan yang hijau, budaya yang indah, keramahan warga lokalnya, dan tentu saja pemandangan matahari terbenam di pantai dengan riasan pohon kelapa. Dimana lagi kita dapat menikmati kombinasi sempurna ini selain di Beach Club yang tersebar di Bali.</p>
+
+                <div class="reason-grid">
+                    <div class="reason-list">
+                        <h3>Alasan Utama untuk Mengunjungi Beach Club</h3>
+                        <ul>
+                            <li>Lokasi yang strategis (tepat laut, akses langsung menuju pantai)</li>
+                            <li>Suasana yang asyik (musik, pemandangan menakjubkan, keindahan alam & arsitektur yang estetik)</li>
+                            <li>Nyaman (kursi pantai, kolam renang, handuk, kursi pantai, internet)</li>
+                            <li>Ramah keluarga (tergantung waktu, fasilitas, acara)</li>
+                            <li>Pilihan hiburan yang berkelas (antara band & DJ musik)</li>
+                            <li>Eksklusivitas (Privasi, layanan yang berkualitas)</li>
+                            <li>Kelezatan kuliner (koktail, aneka pilihan makanan & minuman dingin)</li>
+                        </ul>
+                    </div>
+                    <div class="reason-image">
+                        <img src="img/beach_club_party.jpg" alt="Suasana Beach Club Malam">
+                    </div>
+                </div>
+
+                <div class="intro-accordion">
+                    <h2>Kehidupan malam di Bali semakin terkenal</h2>
+                    <p>Keindahan alam yang dapat dinikmati disetiap penjuru Bali, lengkap dengan cerahnya warna langit yang biru, diikuti dengan sapuan matahari terbenam berwarna jingga menyala. Tapi itu baru permulaan: Klub Pantai Bali memanjakan semua indera Anda. BarkeR para bartender menyajikan koktail khas sambil Anda mendengarkan live band atau musik dari DJ internasional.</p>
+                    <p>Beach Club di Bali sangat unik dan menawarkan berbagai macam fasilitas dan konsep restoran dan bar yang berbeda-beda. Beberapa tempat didesain spesial, sangat cocok bagi Anda yang suka berpesta, keluarga maupun pasangan bulan madu yang mendambakan suasana yang romantis.</p>
+                    <a href="#" class="btn-primary">Daftar Beach Clubs Terbaik di Bali <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="accordion-section">
+                    <h3>Beach Club di Bali</h3>
+                    <ul class="accordion-list">
+                        <li>Semakin populer</li>
+                        <li>Pemandangan yang indah</li>
+                        <li>Berbagai club dan keramaian</li>
+                        <li>Pilihan minuman</li>
+                        <li>Reservasi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid-bottom">
+            <div class="container bottom-grid">
+                
+                <div class="top-clubs-card">
+                    <img src="img/top_clubs_pool.jpg" alt="Kolam Renang Beach Club">
+                    <h3>TOP Beach Clubs</h3>
+                    <p>Daftar beach club dan day club yang menakjubkan semakin bertambah dan mereka global seperti Savaya, Café de Mar telah membuka pintu mereka disini.</p>
+                </div>
+
+                <div class="nightlife-card">
+                    <img src="img/nightlife_scene.jpg" alt="Suasana Nightlife Bali">
+                    <h3>Nightlife</h3>
+                    <p>Meskipun, klub pantai biasanya merupakan pengalaman ulang hari dan matahari terbenam, banyak klub yang menyingkirkan bean bag dan kursi geladak setelah jam matahari terbenam dan DJ mulai main musik.</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="footer-cta">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <h2>Jika Anda memiliki pertanyaan, biarkan kami membantu Anda!</h2>
+                <p>Jika Anda memiliki pertanyaan atau ingin memesan tur bersama kami, jangan ragu untuk menghubungi kami.</p>
+                <p class="phone">Phone: +250 788 123 456</p>
+                <p class="email">Email: bali@email.com</p>
+                <p class="address">Address: Bali</p>
+
+                <div class="newsletter">
+                    <h4>Subscribe to our newspaper</h4>
+                    <form>
+                        <input type="email" placeholder="Input your email here" required>
+                        <button type="submit"><i class="fas fa-chevron-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-center">
+                 <img src="img/footer-logo.png" alt="Logo Bali" class="footer-logo">
+                <p class="quote">"Tidak ada tempat wisata lain seperti Bali. Perpaduan ajaib antara budaya yang penuh warna"</p>
+            </div>
+
+            <div class="footer-right-links">
+                <div class="link-column">
+                    <a href="#">Home</a>
+                    <a href="#">Tentang Kami</a>
+                    <a href="#">Galeri</a>
+                    <a href="#">Kontak</a>
+                </div>
+                <div class="link-column">
+                    <a href="#">Diskon di Bali</a>
+                    <a href="#">Akomodasi</a>
+                    <a href="#">Events</a>
+                    <a href="#">Aktivitas</a>
+                </div>
+                <div class="link-column">
+                    <a href="#">Nightlife</a>
+                    <a href="#">Daftar

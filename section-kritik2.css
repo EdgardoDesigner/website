@@ -1,0 +1,109 @@
+/* Penyesuaian untuk mode gelap */
+
+
+.kritik {
+    position: relative;
+    border-radius: 60px;
+    background-color: #e7fcfd;
+    width: 1280px;
+    height: 400px;
+    margin-left: 110px;
+    margin-top: 150px;
+    overflow: hidden;
+}
+.dark-mode .kritik {
+  border-radius: 60px;
+  background-image: linear-gradient(to bottom, #ffe101 50%, #f6c100 100%);
+  width: 1280px;
+  height: 400px;
+  margin-left: 110px;
+  margin-top: 150px;
+  position: relative;
+
+  overflow: hidden;
+}
+
+.aset {
+    position: absolute;
+    width: 545px;
+    height: 515px;
+    margin-top: 65px;
+    margin-left: -120px;
+}
+
+
+.aset2 {
+    position: absolute;
+    width: 471px;
+    height: 765px;
+    margin-top: 16px;
+    margin-left: 865px;
+}
+
+.h1-kritik {
+    color: black;
+    font-family: "Inter";
+    font-size: 48px;
+    margin-top: 92px;
+    margin-left: 230px;
+}
+
+.h2-kritik {
+    font-size: 16px;
+    position: absolute;
+    margin-top: 375px;
+    color: black;
+    width: 686px;
+    font-weight: 500;
+    margin-left: 309px;
+    text-align: center;
+}
+
+
+.kotak-kritik {
+    background-color: white;
+    font-family: "Inter";
+    border: none;
+    position: absolute;
+    border-radius: 20px;
+    margin-top: 452px;
+    margin-left: 400px;
+    box-sizing: border-box;
+    padding-left: 15px;
+    padding-right: 181px;
+    padding-top: 30px;
+    width: 505px;
+    height: 80px;
+    resize: none;
+    z-index: 10;
+}
+
+
+
+.button {
+    width: 160px;
+    height: 60px;
+    font-family: "Inter";
+    background-color: black;
+    color: white;
+    border-radius: 16px;
+    position: absolute;
+    bottom: 80px;
+    right: 390px;
+    border: none;
+    z-index: 10;
+    font-weight: 600;
+    cursor:pointer;
+}
+
+.button:hover{
+opacity:80%;
+}
+
+
+
+
+
+
+
+

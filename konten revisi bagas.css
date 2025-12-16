@@ -1,0 +1,380 @@
+/* === BASE STYLES & FONT === */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #ffffffff;
+    color: #333;
+    transition: background-color 0.3s, color 0.3s;
+    /* Menghapus box-sizing: border-box; di body jika Anda tidak menggunakannya secara universal. */
+    /* Jika Anda ingin menggunakan border-box, gunakan pada * */
+}
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #f4f4f4;
+}
+
+/* H1: Menghapus margin-block-start/end yang tumpang tindih */
+h1 {
+    display: block;
+    font-size: clamp(0.45em, 5vw, 3em);
+    /* Menghapus margin-block-start/end dan margin-inline-start/end yang tumpang tindih dengan margin-top */
+    margin-block-start: 0.67em; /* Dibiarkan sesuai kode asli */
+    margin-block-end: -7.33em; /* Dibiarkan sesuai kode asli */
+    margin-inline-start: 0px; /* Dibiarkan sesuai kode asli */
+    margin-inline-end: 0px; /* Dibiarkan sesuai kode asli */
+    font-weight: bold;
+    unicode-bidi: isolate;
+    margin-top: 92px;
+}
+
+/* Gambar Username */
+.username {
+    width: 40px;
+    height: 40px;
+    margin-top: 8px;
+    position: absolute;
+    margin-left: -99px;
+    border-radius: 38px;
+    overflow: hidden;
+}
+
+.username img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Menghapus position: static !important; dan margin: 0 !important; yang tidak perlu, karena sudah di-override oleh width/height 100% dan object-fit: cover */
+    position: static; 
+    margin: 0;
+}
+
+.teks-username {
+    font-size: 16px;
+    font-family: 'Inter';
+    font-weight: 500;
+    margin-top: 15px;
+    margin-left: -1000px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+.nama-postingan-utama {
+    margin-left: -18em; /* Dibiarkan sesuai permintaan Anda */
+    margin-top: 116px; /* Dibiarkan sesuai permintaan Anda */
+    margin-bottom: -380px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+/* Hero Postingan (Gambar Utama) */
+.hero-postingan {
+    width: 1000px;
+    height: 500px;
+    border-radius: 30px;
+    margin-left: -170px; /* Dibiarkan sesuai permintaan Anda */
+    margin-top: 51px; /* Dibiarkan sesuai permintaan Anda */
+    overflow: hidden;
+}
+
+.hero-postingan img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Menghapus !important yang tidak perlu */
+    position: static;
+    margin: 0;
+}
+
+.kotak-penjelasan {
+    width: 317px;
+    height: 499px;
+    background-color: #020202;
+    margin-left: 865px; /* Dibiarkan sesuai permintaan Anda */
+    margin-top: -500px; /* Dibiarkan sesuai permintaan Anda */
+    border-radius: 30px;
+    position: absolute;
+}
+
+i.fa-solid.fa-xmark.fa-2xl {
+    margin-top: -172px; /* Dibiarkan sesuai permintaan Anda */
+    position: absolute;
+    margin-left: 640px; /* Dibiarkan sesuai permintaan Anda */
+    font-size: 45px;
+}
+
+.dark-mode i.fa-solid.fa-xmark.fa-2xl {
+    margin-top: -172px; /* Dibiarkan sesuai permintaan Anda */
+    position: absolute;
+    margin-left: 640px; /* Dibiarkan sesuai permintaan Anda */
+    font-size: 45px;
+    color: white;
+}
+
+
+i.fa-solid.fa-file-arrow-down.fa-xl {
+    margin-top: -65px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: 420px; /* Dibiarkan sesuai permintaan Anda */
+    position: absolute;
+    font-size: 25px;
+    background-color: #00d1ff36;
+    height: 33px;
+    padding-top: 30px;
+    border-radius: 134px;
+    width: 65px;
+}
+i.fa-solid.fa-arrow-up-from-bracket.fa-xl {
+    margin-top: -65px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: 510px; /* Dibiarkan sesuai permintaan Anda */
+    position: absolute;
+    font-size: 25px;
+    background-color: #00d1ff36;
+    height: 33px;
+    padding-top: 30px;
+    border-radius: 134px;
+    width: 65px;
+}
+
+.penjelasan-postingan {
+    text-align: justify;
+    font-family: 'Inter';
+    font-weight: 400;
+    color: black;
+    margin-top: 25px;
+    margin-left: -168px; /* Dibiarkan sesuai permintaan Anda */
+    width: 1000px;
+    height: 500px;
+    font-size: 18px;
+}
+
+/* Gambar di dalam .content */
+.content > img {
+    width: 40px;
+    position: absolute;
+    margin-top: -348px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: -480px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+i.fa-regular.fa-heart.fa-xl {
+    position: absolute;
+    font-size: 30px;
+    margin-top: -330px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: -672px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+.grid-makanan-serupa {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 150px;
+    margin-top: -169px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: -50px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+/* Gambar Makanan Serupa */
+.makanan-serupa {
+    width: 292px;
+    height: 193px;
+    margin-left: -16px; /* Dibiarkan sesuai permintaan Anda */
+    margin-top: 50px; /* Dibiarkan sesuai permintaan Anda */
+    border-radius: 20px;
+    margin-bottom: -105px; /* Dibiarkan sesuai permintaan Anda */
+    overflow: hidden;
+}
+
+.makanan-serupa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Menghapus !important yang tidak perlu */
+    position: static;
+    margin: 0;
+}
+
+.teks-makanan-serupa {
+    position: absolute;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: 40px;
+    margin-top: -220px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: 300px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+.dark-mode .teks-makanan-serupa {
+    position: absolute;
+    font-family: 'Inter';
+    font-weight: 600;
+    font-size: 40px;
+    margin-top: -220px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: 300px; /* Dibiarkan sesuai permintaan Anda */
+    color: white;
+}
+
+.dark-mode .header-makanan-yang-anda-sukai {
+    font-size: 40px;
+    font-family: 'Inter';
+    font-weight: 600;
+    margin-top: 287px;
+    color: white;
+}
+
+.header-makanan-yang-anda-sukai {
+    font-size: 40px;
+    font-family: 'Inter';
+    font-weight: 600;
+    margin-top: 287px;
+    color: black;
+}
+
+.grid-postingan-yang-anda-sukai {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+    margin-top: -55px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: -50px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+/* Gambar Postingan Yang Mungkin Anda Sukai */
+.postingan-yang-mungkin-anda-sukai {
+    width: 292px;
+    height: 193px;
+    margin-left: -16px; /* Dibiarkan sesuai permintaan Anda */
+    margin-top: 143px; /* Dibiarkan sesuai permintaan Anda */
+    border-radius: 20px;
+    margin-bottom: -354px; /* Dibiarkan sesuai permintaan Anda */
+    overflow: hidden;
+}
+
+.postingan-yang-mungkin-anda-sukai img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Menghapus !important yang tidak perlu */
+    position: static;
+    margin: 0;
+}
+
+.judul-postingan-yang-mungkin-anda-sukai {
+    font-size: 24px;
+    font-weight: 600;
+    font-family: 'Inter';
+    margin-top: 150px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: -429px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+.dark-mode .judul-postingan-yang-mungkin-anda-sukai {
+    font-size: 24px;
+    font-weight: 600;
+    font-family: 'Inter';
+    margin-top: 150px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: -429px; /* Dibiarkan sesuai permintaan Anda */
+    color: white;
+}
+
+.dark-mode .teks-postingan-yang-mungkin-anda-sukai {
+    width: 600px;
+    text-align: justify;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Inter';
+    margin-left: 300px; /* Dibiarkan sesuai permintaan Anda */
+    color: white;
+}
+
+.teks-postingan-yang-mungkin-anda-sukai {
+    width: 600px;
+    text-align: justify;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Inter';
+    margin-left: 300px; /* Dibiarkan sesuai permintaan Anda */
+    color: black;
+}
+
+button.klik-selengkapnya {
+    width: 224px;
+    height: 61px;
+    background-color: #E7FCFD;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: -40px; /* Dibiarkan sesuai permintaan Anda */
+    margin-left: 970px; /* Dibiarkan sesuai permintaan Anda */
+}
+
+/* PAKSA OVERRIDE SEMUA - TARUH DI PALING BAWAH */
+/* Blok ini DIBIARKAN UTUH karena Anda secara eksplisit memintanya */
+.nama-makanan-serupa {
+    position: relative !important;
+    display: block !important;
+    font-weight: 600 !important;
+    font-size: 30px !important;
+    margin-top: 203px !important;
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+    margin-bottom: 0px !important;
+    text-align: center !important;
+    color: #333 !important;
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    z-index: 999 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.dark-mode .nama-makanan-serupa {
+    color: white !important;
+}
+
+/* Komentar CSS Tombol Bundar (Dibiarkan seperti kode asli) */
+/*/* ---------------------------------- */
+/* CSS Tombol Bundar */
+/* ---------------------------------- 
+.bundar {
+    background-color: #fcfcfc;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%; /* Menggunakan 50% untuk memastikan bundar 
+    position: absolute;
+    top: -25px; /* Menggunakan top/right/left/bottom 
+    right: 10px; /* Atur posisi agar di kanan atas item 
+    display: flex; /* Untuk memposisikan ikon di tengah 
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Tambahkan bayangan untuk visual 3D 
+    transition: opacity 0.3s, transform 0.3s;
+    cursor: pointer; /* Menandakan elemen bisa diklik */
+
+
+/* Reaksi HOVER (Berubah menjadi 90% opacity) 
+.bundar:hover {
+    opacity: 90%;
+    transform: scale(1.05);  Sedikit membesar saat di-hover */
+
+/*
+.fa-solid {
+    color: #a2a1a1; /* Warna abu-abu default 
+    transition: color 0.3s, transform 0.3s;
+}
+
+/* ---------------------------------- */
+/* CSS REAKSI KLIK (Kelas .liked) */
+/* ---------------------------------- */
+/* Kelas ini ditambahkan ke .bundar saat di-klik oleh JavaScript 
+.bundar.liked .fa-solid {
+    color: #ff0000; /* Warna Merah Penuh saat diklik 
+    transform: scale(1.2); /* Ikon membesar sedikit saat aktif 
+}
+
+.bundar.liked {
+    background-color: #fff0f0; /* Latar belakang bundar sedikit memerah saat aktif 
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5); /* Efek cahaya merah 
+} 
+*/

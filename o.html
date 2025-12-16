@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Contoh Geser Gambar</title>
+    
+    <style>
+        /* CSS Umum untuk Body */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+
+        /* 1. CSS untuk Kontainer Gambar */
+        .kontainer-utama {
+            width: 800px; /* Lebar kotak pembungkus */
+            height: 400px; /* Tinggi kotak pembungkus */
+            background-color: #ffffff;
+            border: 2px solid #333;
+            border-radius: 10px;
+            overflow: hidden; /* Penting jika gambar melebihi batas kontainer */
+            margin: 20px auto; /* Membuat kontainer berada di tengah halaman */
+            
+            /* Kontainer TIDAK memiliki properti top/bottom/left/right, 
+               jadi kontainer tetap di posisinya. */
+            position: relative; 
+        }
+
+        /* 2. CSS untuk Gambar yang Digeser */
+        .foto-geser-bawah {
+            display: block; /* Agar position: relative bekerja lebih baik pada img */
+            width: 100%; 
+            height: auto; 
+            
+            /* PROPERTI PENGGESERAN */
+            /* Inilah yang membuat gambar bergeser ke bawah tanpa menggeser kontainer */
+            position: relative;
+            top: 50px; /* Geser gambar 50 piksel ke bawah dari posisi awalnya */
+            
+            /* Contoh geser ke kanan juga: */
+            /* left: 20px; */
+        }
+
+        .teks-normal {
+            margin-top: 60px; /* Jarak agar tidak bertabrakan dengan gambar */
+            padding: 20px;
+            border: 1px dashed #999;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Contoh Website Dasar</h1>
+    
+    ---
+    
+    <h2>🖼️ Kontainer Gambar (Kotak Putih)</h2>
+    <p>Perhatikan bahwa kotak putih ini (Kontainer) tetap di posisinya.</p>
+    
+    <div class="kontainer-utama">
+        <img src="pecel madiun.jpg" 
+             alt="Gambar Contoh" 
+             class="foto-geser-bawah">
+    </div>
+    
+    ---
+    
+    <h2>⬇️ Teks Setelah Gambar</h2>
+    <p>Karena kita menggunakan <code>position: relative;</code> pada gambar, teks ini tidak bergeser ke atas untuk mengisi ruang kosong yang ditinggalkan gambar.</p>
+
+    <div class="teks-normal">
+        <p>Ini adalah teks di bawah kontainer gambar. Tata letak elemen ini tidak terganggu oleh penggeseran gambar di atasnya.</p>
+    </div>
+
+</body>
+</html>
